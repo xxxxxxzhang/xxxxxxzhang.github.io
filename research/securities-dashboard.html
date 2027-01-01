@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2025年度证券行业横向对比看板</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --surface: #181c27;
+      --surface2: #1e2436;
+      --border: #2a3050;
+      --accent1: #4f8ef7;
+      --accent2: #f7c948;
+      --accent3: #5ce6b5;
+      --accent4: #f76e6e;
+      --text: #e8eaf6;
+      --text2: #8892b0;
+      --citic: #4f8ef7;
+      --huatai: #5ce6b5;
+      --cms: #f7c948;
+      --eastmoney: #f76e6e;
+      --red-up: #f76e6e;
+      --green-down: #5ce6b5;
+      --radius: 14px;
+      --shadow: 0 4px 32px rgba(0,0,0,0.45);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    a { color: var(--accent1); text-decoration: none; }
+
+    /* ===== HEADER ===== */
+    header {
+      background: linear-gradient(135deg, #1a2240 0%, #0f1117 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 28px 40px 22px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .header-left h1 {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: #fff;
+    }
+    .header-left .subtitle {
+      font-size: 13px;
+      color: var(--text2);
+      margin-top: 4px;
+    }
+    .header-right {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 4px 14px;
+      font-size: 12px;
+      color: var(--text2);
+      white-space: nowrap;
+    }
+    .badge span { color: var(--accent1); font-weight: 600; }
+
+    /* ===== LAYOUT ===== */
+    .dashboard {
+      padding: 28px 32px;
+      max-width: 1600px;
+      margin: 0 auto;
+    }
+    .section-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .section-title .dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--accent1);
+      display: inline-block;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .col-span-2 { grid-column: span 2; }
+    .col-span-3 { grid-column: span 3; }
+    .col-span-4 { grid-column: span 4; }
+    .row { display: flex; gap: 20px; flex-wrap: wrap; }
+    .section { margin-bottom: 32px; }
+
+    /* ===== CARD ===== */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    .card-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text2);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* ===== KPI CARDS ===== */
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 28px; }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      position: relative;
+      overflow: hidden;
+    }
+    .kpi-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--card-color, var(--accent1));
+    }
+    .kpi-company {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--card-color, var(--accent1));
+      margin-bottom: 4px;
+    }
+    .kpi-mode {
+      font-size: 11px;
+      color: var(--text2);
+      margin-bottom: 12px;
+    }
+    .kpi-main {
+      font-size: 28px;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.1;
+    }
+    .kpi-unit { font-size: 13px; color: var(--text2); }
+    .kpi-growth {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--red-up);
+      background: rgba(247,110,110,0.12);
+      border-radius: 6px;
+      padding: 2px 8px;
+      margin-top: 6px;
+    }
+    .kpi-sub { margin-top: 12px; }
+    .kpi-sub-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text2);
+      padding: 3px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+    .kpi-sub-row:last-child { border-bottom: none; }
+    .kpi-sub-row .val { color: var(--text); font-weight: 600; }
+
+    /* ===== CHARTS ===== */
+    .chart-wrap { width: 100%; position: relative; }
+    canvas { width: 100% !important; }
+    .echarts-container { width: 100%; }
+
+    /* ===== TABLE ===== */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .data-table th {
+      background: var(--surface2);
+      color: var(--text2);
+      font-weight: 600;
+      padding: 10px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    .data-table td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+    }
+    .data-table tr:last-child td { border-bottom: none; }
+    .data-table tr:hover td { background: rgba(255,255,255,0.03); }
+    .data-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+    .data-table .total-row td {
+      font-weight: 700;
+      background: var(--surface2);
+      color: var(--accent1);
+    }
+    .up { color: var(--red-up) !important; font-weight: 600; }
+    .down { color: var(--green-down) !important; font-weight: 600; }
+    .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .tag-blue { background: rgba(79,142,247,0.15); color: #4f8ef7; }
+    .tag-green { background: rgba(92,230,181,0.15); color: #5ce6b5; }
+    .tag-yellow { background: rgba(247,201,72,0.15); color: #f7c948; }
+    .tag-red { background: rgba(247,110,110,0.15); color: #f76e6e; }
+
+    /* ===== INSIGHT CARDS ===== */
+    .insight-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .insight-card {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .insight-icon {
+      width: 36px; height: 36px;
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .insight-card h4 { font-size: 13px; font-weight: 700; margin-bottom: 4px; color: #fff; }
+    .insight-card p { font-size: 12px; color: var(--text2); line-height: 1.6; }
+
+    /* ===== RISK PILLS ===== */
+    .risk-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+    .risk-pill {
+      background: rgba(247,110,110,0.1);
+      border: 1px solid rgba(247,110,110,0.3);
+      color: #f76e6e;
+      border-radius: 20px;
+      padding: 3px 12px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .risk-pill.warn {
+      background: rgba(247,201,72,0.1);
+      border-color: rgba(247,201,72,0.3);
+      color: #f7c948;
+    }
+
+    /* ===== LEGEND ===== */
+    .legend { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 10px; }
+    .legend-item { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text2); }
+    .legend-dot { width: 10px; height: 10px; border-radius: 50%; }
+
+    /* ===== FOOTER ===== */
+    footer {
+      border-top: 1px solid var(--border);
+      margin-top: 20px;
+      padding: 18px 32px;
+      font-size: 11px;
+      color: var(--text2);
+      line-height: 1.8;
+    }
+    footer strong { color: var(--text); }
+
+    /* ===== SCROLLBAR ===== */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1100px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 700px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+      .grid-2 { grid-template-columns: 1fr; }
+      header { padding: 18px 20px; }
+      .dashboard { padding: 16px; }
+    }
+
+    .divider { height: 1px; background: var(--border); margin: 28px 0; }
+
+    /* Summary bar */
+    .summary-bar {
+      display: flex;
+      gap: 0;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-bottom: 28px;
+    }
+    .summary-item {
+      flex: 1;
+      padding: 16px 20px;
+      border-right: 1px solid var(--border);
+      text-align: center;
+    }
+    .summary-item:last-child { border-right: none; }
+    .summary-item .s-val { font-size: 22px; font-weight: 700; color: #fff; }
+    .summary-item .s-label { font-size: 11px; color: var(--text2); margin-top: 3px; }
+    .summary-item .s-badge {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--red-up);
+    }
+
+    .note-box {
+      background: rgba(79,142,247,0.06);
+      border: 1px solid rgba(79,142,247,0.2);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 12px;
+      color: var(--text2);
+      margin-top: 14px;
+      line-height: 1.7;
+    }
+    .note-box strong { color: var(--accent1); }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-left">
+    <a style="color:inherit;font-size:13px" href="index.html#blogs">← 返回研究列表</a><h1>2025年度证券行业横向对比看板</h1>
+    <div class="subtitle">样本：中信证券 · 华泰证券 · 招商证券 · 东方财富 &nbsp;|&nbsp; 基于各公司2025年度年报（对比2024年） &nbsp;|&nbsp; 生成日期：2026-04-07</div>
+  </div>
+  <div class="header-right">
+    <div class="badge">样本营收合计 <span>1,517 亿</span></div>
+    <div class="badge">手续费合计 <span>698 亿</span></div>
+    <div class="badge">经纪合计 <span>414 亿</span></div>
+  </div>
+</header>
+
+<div class="dashboard">
+
+  <!-- ===== SUMMARY BAR ===== -->
+  <div class="summary-bar">
+    <div class="summary-item">
+      <div class="s-val">1,517 <span style="font-size:14px;color:var(--text2)">亿</span></div>
+      <div class="s-label">样本营业总收入</div>
+    </div>
+    <div class="summary-item">
+      <div class="s-val">698 <span style="font-size:14px;color:var(--text2)">亿</span></div>
+      <div class="s-label">手续费及佣金净收入</div>
+    </div>
+    <div class="summary-item">
+      <div class="s-val">414 <span style="font-size:14px;color:var(--text2)">亿</span></div>
+      <div class="s-label">经纪业务手续费净收入</div>
+    </div>
+    <div class="summary-item">
+      <div class="s-val">67<span style="font-size:14px;color:var(--text2)">%</span></div>
+      <div class="s-label">经纪增量贡献率中位数</div>
+    </div>
+    <div class="summary-item">
+      <div class="s-val">4</div>
+      <div class="s-label">代表性样本券商</div>
+    </div>
+  </div>
+
+  <!-- ===== KPI CARDS ===== -->
+  <div class="kpi-grid">
+    <!-- 中信 -->
+    <div class="kpi-card" style="--card-color: #4f8ef7;">
+      <div class="kpi-company">中信证券</div>
+      <div class="kpi-mode"><span class="tag tag-blue">双轮驱动型</span></div>
+      <div class="kpi-main">748.54 <span class="kpi-unit">亿</span></div>
+      <div><span class="kpi-growth">+28.80%</span></div>
+      <div class="kpi-sub">
+        <div class="kpi-sub-row"><span>手续费净收入</span><span class="val">348.48 亿</span></div>
+        <div class="kpi-sub-row"><span>经纪手续费</span><span class="val">147.53 亿</span></div>
+        <div class="kpi-sub-row"><span>归母净利润</span><span class="val">300.76 亿</span></div>
+        <div class="kpi-sub-row"><span>净利率</span><span class="val">40.18%</span></div>
+        <div class="kpi-sub-row"><span>ROE</span><span class="val">9.40%</span></div>
+        <div class="kpi-sub-row"><span>杠杆率</span><span class="val">6.51×</span></div>
+      </div>
+    </div>
+    <!-- 华泰 -->
+    <div class="kpi-card" style="--card-color: #5ce6b5;">
+      <div class="kpi-company">华泰证券</div>
+      <div class="kpi-mode"><span class="tag tag-green">资本驱动型</span></div>
+      <div class="kpi-main">358.10 <span class="kpi-unit">亿</span></div>
+      <div><span class="kpi-growth">+6.84%</span></div>
+      <div class="kpi-sub">
+        <div class="kpi-sub-row"><span>手续费净收入</span><span class="val">143.97 亿</span></div>
+        <div class="kpi-sub-row"><span>经纪手续费</span><span class="val">91.22 亿</span></div>
+        <div class="kpi-sub-row"><span>归母净利润</span><span class="val">163.83 亿</span></div>
+        <div class="kpi-sub-row"><span>净利率</span><span class="val">45.76%</span></div>
+        <div class="kpi-sub-row"><span>ROE</span><span class="val">9.20%</span></div>
+        <div class="kpi-sub-row"><span>杠杆率</span><span class="val">5.21×</span></div>
+      </div>
+    </div>
+    <!-- 招商 -->
+    <div class="kpi-card" style="--card-color: #f7c948;">
+      <div class="kpi-company">招商证券</div>
+      <div class="kpi-mode"><span class="tag tag-yellow">稳健中介型</span></div>
+      <div class="kpi-main">249.72 <span class="kpi-unit">亿</span></div>
+      <div><span class="kpi-growth">+19.53%</span></div>
+      <div class="kpi-sub">
+        <div class="kpi-sub-row"><span>手续费净收入</span><span class="val">114.78 亿</span></div>
+        <div class="kpi-sub-row"><span>经纪手续费</span><span class="val">88.93 亿</span></div>
+        <div class="kpi-sub-row"><span>归母净利润</span><span class="val">123.50 亿</span></div>
+        <div class="kpi-sub-row"><span>净利率</span><span class="val">49.46%</span></div>
+        <div class="kpi-sub-row"><span>ROE</span><span class="val">9.94%</span></div>
+        <div class="kpi-sub-row"><span>杠杆率</span><span class="val">5.46×</span></div>
+      </div>
+    </div>
+    <!-- 东财 -->
+    <div class="kpi-card" style="--card-color: #f76e6e;">
+      <div class="kpi-company">东方财富</div>
+      <div class="kpi-mode"><span class="tag tag-red">市场驱动型</span></div>
+      <div class="kpi-main">160.68 <span class="kpi-unit">亿</span></div>
+      <div><span class="kpi-growth">+38.47%</span></div>
+      <div class="kpi-sub">
+        <div class="kpi-sub-row"><span>手续费净收入</span><span class="val">91.00 亿</span></div>
+        <div class="kpi-sub-row"><span>经纪手续费</span><span class="val">86.62 亿</span></div>
+        <div class="kpi-sub-row"><span>归母净利润</span><span class="val">120.85 亿</span></div>
+        <div class="kpi-sub-row"><span>净利率</span><span class="val">75.22%</span></div>
+        <div class="kpi-sub-row"><span>ROE</span><span class="val">14.03%</span></div>
+        <div class="kpi-sub-row"><span>杠杆率</span><span class="val">4.28×</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SECTION: 三大核心指标对比 ===== -->
+  <div class="section">
+    <div class="section-title"><span class="dot"></span>三大核心指标横向对比</div>
+    <div class="grid-2" style="margin-bottom:20px">
+      <!-- grouped bar -->
+      <div class="card">
+        <div class="card-title">营收 / 手续费 / 经纪 三大指标（亿元）</div>
+        <div class="chart-wrap" style="height:280px">
+          <canvas id="coreGroupedBar"></canvas>
+        </div>
+        <div class="legend">
+          <div class="legend-item"><div class="legend-dot" style="background:#4f8ef7"></div>营业总收入</div>
+          <div class="legend-item"><div class="legend-dot" style="background:#5ce6b5"></div>手续费及佣金净收入</div>
+          <div class="legend-item"><div class="legend-dot" style="background:#f7c948"></div>经纪业务手续费净收入</div>
+        </div>
+      </div>
+      <!-- 增速 -->
+      <div class="card">
+        <div class="card-title">三大指标同比增速（%）</div>
+        <div class="chart-wrap" style="height:280px">
+          <canvas id="yoyGroupedBar"></canvas>
+        </div>
+        <div class="legend">
+          <div class="legend-item"><div class="legend-dot" style="background:#4f8ef7"></div>营收增速</div>
+          <div class="legend-item"><div class="legend-dot" style="background:#5ce6b5"></div>手续费增速</div>
+          <div class="legend-item"><div class="legend-dot" style="background:#f7c948"></div>经纪增速</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 详细数据表 -->
+    <div class="card">
+      <div class="card-title">三大核心指标明细表（2025年，亿元人民币）</div>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>公司</th>
+            <th>定位</th>
+            <th class="num">营业总收入</th>
+            <th class="num">营收增速</th>
+            <th class="num">手续费净收入</th>
+            <th class="num">手续费增速</th>
+            <th class="num">经纪手续费</th>
+            <th class="num">经纪增速</th>
+            <th class="num">手续费/营收</th>
+            <th class="num">经纪/手续费</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong style="color:#4f8ef7">中信证券</strong></td>
+            <td><span class="tag tag-blue">双轮驱动</span></td>
+            <td class="num">748.54</td>
+            <td class="num up">+28.80%</td>
+            <td class="num">348.48</td>
+            <td class="num up">+33.62%</td>
+            <td class="num">147.53</td>
+            <td class="num up">+37.68%</td>
+            <td class="num">46.56%</td>
+            <td class="num">42.33%</td>
+          </tr>
+          <tr>
+            <td><strong style="color:#5ce6b5">华泰证券</strong></td>
+            <td><span class="tag tag-green">资本驱动</span></td>
+            <td class="num">358.10</td>
+            <td class="num up">+6.84%</td>
+            <td class="num">143.97</td>
+            <td class="num up">+11.19%</td>
+            <td class="num">91.22</td>
+            <td class="num up">+41.48%</td>
+            <td class="num">40.21%</td>
+            <td class="num">63.36%</td>
+          </tr>
+          <tr>
+            <td><strong style="color:#f7c948">招商证券</strong></td>
+            <td><span class="tag tag-yellow">稳健中介</span></td>
+            <td class="num">249.72</td>
+            <td class="num up">+19.53%</td>
+            <td class="num">114.78</td>
+            <td class="num up">+37.01%</td>
+            <td class="num">88.93</td>
+            <td class="num up">+38.90%</td>
+            <td class="num">45.97%</td>
+            <td class="num">77.47%</td>
+          </tr>
+          <tr>
+            <td><strong style="color:#f76e6e">东方财富</strong></td>
+            <td><span class="tag tag-red">市场驱动</span></td>
+            <td class="num">160.68</td>
+            <td class="num up">+38.47%</td>
+            <td class="num">91.00</td>
+            <td class="num up">+48.85%</td>
+            <td class="num">86.62</td>
+            <td class="num up">+68.52%</td>
+            <td class="num">56.64%</td>
+            <td class="num">95.19%</td>
+          </tr>
+          <tr class="total-row">
+            <td colspan="2"><strong>样本合计</strong></td>
+            <td class="num">1,517.04</td>
+            <td class="num">—</td>
+            <td class="num">698.23</td>
+            <td class="num">—</td>
+            <td class="num">414.30</td>
+            <td class="num">—</td>
+            <td class="num">—</td>
+            <td class="num">—</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="note-box">
+        <strong>注：</strong>中信证券、华泰证券2024年对比数为经重述后数据。东方财富经纪口径含期货经纪（77.24亿+9.38亿），略宽于其他三家，横向排名时需注意此差异。
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SECTION: 收入结构分析 ===== -->
+  <div class="section">
+    <div class="section-title"><span class="dot" style="background:var(--accent2)"></span>收入结构分析</div>
+    <div class="grid-2">
+      <!-- 手续费/营收 雷达 / 条形 -->
+      <div class="card">
+        <div class="card-title">手续费依赖度 &amp; 经纪集中度（%）</div>
+        <div class="chart-wrap" style="height:280px">
+          <canvas id="structureBar"></canvas>
+        </div>
+        <div class="legend">
+          <div class="legend-item"><div class="legend-dot" style="background:#4f8ef7"></div>手续费/营收</div>
+          <div class="legend-item"><div class="legend-dot" style="background:#f76e6e"></div>经纪/手续费</div>
+        </div>
+        <div class="note-box">
+          东方财富经纪集中度极端（95.2%），是样本中业务最集中、抗周期能力最弱的公司；中信证券手续费内部最多元（经纪仅42.3%），抗周期能力最强。
+        </div>
+      </div>
+
+      <!-- 手续费内部结构 饼图 ECharts -->
+      <div class="card">
+        <div class="card-title">2025年手续费内部结构（经纪 / 投行 / 资管）</div>
+        <div id="feeStructurePie" class="echarts-container" style="height:300px"></div>
+        <div class="note-box" style="margin-top:0">
+          中信证券手续费内部结构：经纪42.3% + 投行18.2% + 资管34.9%；招商证券：经纪77.5% + 投行9.0% + 资管7.6%。东方财富资管及投行占比可忽略不计。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SECTION: 利润表桑基图（数据守恒版） ===== -->
+  <div class="section">
+    <div class="section-title"><span class="dot" style="background:var(--accent3)"></span>2025年利润表桑基图（数据守恒视图）</div>
+    <div class="card">
+      <div class="card-title">收入来源 → 利润归宿（亿元，数据守恒视图）</div>
+      <div id="sankeyChart" class="echarts-container" style="height:480px"></div>
+      <div class="note-box">
+        <strong>图示说明：</strong>左侧为四家公司营业总收入（合计1,517亿），中间层区分手续费净收入（698亿）与投资/利息/其他收入（819亿），右侧为归母净利润（709亿）及营运费用/税费（808亿）。<strong>流量守恒：</strong>左侧总宽 = 右侧总宽 = 1,517亿。投资/利息/其他收入直接流向利润归宿，不经过手续费拆分层。
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SECTION: 三年趋势 ===== -->
+  <div class="section">
+    <div class="section-title"><span class="dot" style="background:var(--accent4)"></span>2023–2025年营收趋势</div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">营业总收入趋势（亿元）</div>
+        <div class="chart-wrap" style="height:240px">
+          <canvas id="revTrend"></canvas>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">经纪业务手续费净收入趋势（亿元）</div>
+        <div class="chart-wrap" style="height:240px">
+          <canvas id="brokerageTrend"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SECTION: 盈利能力 ===== -->
+  <div class="section">
+    <div class="section-title"><span class="dot" style="background:#a78bfa"></span>盈利能力对比</div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">净利率 &amp; ROE 对比（%）</div>
+        <div class="chart-wrap" style="height:260px">
+          <canvas id="profitabilityBar"></canvas>
+        </div>
+        <div class="legend">
+          <div class="legend-item"><div class="legend-dot" style="background:#a78bfa"></div>净利率</div>
+          <div class="legend-item"><div class="legend-dot" style="background:#f7c948"></div>加权ROE</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">杠杆率 &amp; 信用风险（融出资金，亿元）</div>
+        <div id="leverageChart" class="echarts-container" style="height:260px"></div>
+        <div class="note-box">
+          华泰证券融出资金余额1,883.85亿为全样本最大，信用风险敞口最高（+40.3%）。四家公司融出资金增幅均超37%，信用减值评估被审计师列为KAM持续关注事项。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SECTION: β vs α ===== -->
+  <div class="section">
+    <div class="section-title"><span class="dot" style="background:#5ce6b5"></span>行业β vs 个股α：经纪增速归因</div>
+    <div class="card">
+      <div class="card-title">各公司经纪增速构成（行业β约+37%，超出部分为个股α）</div>
+      <div id="alphaChart" class="echarts-container" style="height:260px"></div>
+      <div class="legend" style="margin-top:10px">
+        <div class="legend-item"><div class="legend-dot" style="background:#4f8ef7"></div>行业β（约37%基准）</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#f76e6e"></div>个股α（超额增速）</div>
+      </div>
+      <div class="note-box">
+        东方财富经纪增速+68.52%，α贡献约+31个百分点（线上获客+低佣策略扩大份额）；华泰+41.48%，α约+4个百分点（涨乐财富通高月活）；招商+38.90%，β主导；中信+37.68%，纯β驱动。
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SECTION: 腾讯微证券启示 ===== -->
+  <div class="section">
+    <div class="section-title"><span class="dot" style="background:#f7c948"></span>对腾讯微证券的战略启示</div>
+    <div class="insight-grid">
+      <div class="insight-card">
+        <div class="insight-icon" style="background:rgba(79,142,247,0.15);">🚀</div>
+        <div>
+          <h4>启示一：社交裂变突破"开户即沉睡"困境</h4>
+          <p>东财(+68.5%)和华泰(+41.5%)验证了线上经纪运营的获客与激活杠杆。微证券应利用微信社交关系链与小程序生态，设计"好友组合对比"、"热点模拟盘"等功能，将投资行为从孤岛变为社交事件，优化"开户→首次交易→月活交易"漏斗效率。</p>
+        </div>
+      </div>
+      <div class="insight-card">
+        <div class="insight-icon" style="background:rgba(92,230,181,0.15);">📊</div>
+        <div>
+          <h4>启示二：内容生态构建"交易+知识"双引擎</h4>
+          <p>东财经纪占手续费95.2%是反面教材。微证券应借助腾讯内容生态优势，探索投教内容×社交分发、付费投教专栏、知识社群订阅等新型收入模式，逐步降低对经纪通道费的依赖，构建多元收入矩阵。</p>
+        </div>
+      </div>
+      <div class="insight-card">
+        <div class="insight-icon" style="background:rgba(247,110,110,0.15);">🛡️</div>
+        <div>
+          <h4>启示三：替代数据优势构建差异化风控</h4>
+          <p>四家公司融出资金均超+37%，信用风险成行业性挑战。腾讯拥有社交行为、消费行为、支付流水等多维替代数据，可构建比传统券商更丰富的信用画像，实现更精准风险定价与动态预警，并主动对标审计师KAM关注点。</p>
+        </div>
+      </div>
+      <div class="insight-card">
+        <div class="insight-icon" style="background:rgba(247,201,72,0.15);">💰</div>
+        <div>
+          <h4>启示四：理财通-微证券资产迁移沉淀AUM</h4>
+          <p>中信客户资金存款两年累计增长89.4%，验证"AUM沉淀→手续费增长"正向循环。微证券应通过"货币基金→债券基金→股票基金"风险阶梯引导，打通理财通与微证券账户体系，以单客AUM为北极星指标驱动可持续增长。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SECTION: 风险矩阵 ===== -->
+  <div class="section">
+    <div class="section-title"><span class="dot" style="background:var(--accent4)"></span>风险矩阵</div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">信用风险：融出资金余额及增速</div>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>公司</th>
+              <th class="num">融出资金（亿元）</th>
+              <th class="num">同比增速</th>
+              <th>KAM提示</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="color:#4f8ef7">中信证券</td>
+              <td class="num">—</td>
+              <td class="num up">+50.1%</td>
+              <td><span class="risk-pill warn">信用减值评估</span></td>
+            </tr>
+            <tr>
+              <td style="color:#5ce6b5">华泰证券</td>
+              <td class="num">1,883.85</td>
+              <td class="num up">+40.3%</td>
+              <td><span class="risk-pill">结构化主体7,783亿</span></td>
+            </tr>
+            <tr>
+              <td style="color:#f7c948">招商证券</td>
+              <td class="num">—</td>
+              <td class="num up">+37%↑</td>
+              <td><span class="risk-pill warn">公允价值-12.27亿</span></td>
+            </tr>
+            <tr>
+              <td style="color:#f76e6e">东方财富</td>
+              <td class="num">808.47</td>
+              <td class="num up">+37.4%</td>
+              <td><span class="risk-pill">KAM连续关注</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <div class="card-title">市场风险：公允价值变动收益（亿元）</div>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>公司</th>
+              <th class="num">公允价值变动</th>
+              <th class="num">杠杆率</th>
+              <th>风险提示</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="color:#4f8ef7">中信证券</td>
+              <td class="num down">-11.58</td>
+              <td class="num">6.51×</td>
+              <td><span class="risk-pill">第三层次工具估值</span></td>
+            </tr>
+            <tr>
+              <td style="color:#5ce6b5">华泰证券</td>
+              <td class="num" style="color:var(--text2)">未单列</td>
+              <td class="num">5.21×</td>
+              <td><span class="risk-pill warn">投资收益占比高</span></td>
+            </tr>
+            <tr>
+              <td style="color:#f7c948">招商证券</td>
+              <td class="num down">-12.27</td>
+              <td class="num">5.46×</td>
+              <td><span class="risk-pill">由正转负</span></td>
+            </tr>
+            <tr>
+              <td style="color:#f76e6e">东方财富</td>
+              <td class="num down">-2.81</td>
+              <td class="num">4.28×</td>
+              <td><span class="risk-pill warn">研发投入下降6.65%</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <strong>数据来源：</strong>各公司2025年度年报（中信证券、华泰证券2024年对比数为重述后口径）&nbsp;|&nbsp;
+  <strong>单位：</strong>亿元人民币（除ROE、杠杆率外）&nbsp;|&nbsp;
+  <strong>净利率 = </strong>归母净利润/营业总收入 &nbsp;|&nbsp;
+  <strong>杠杆率 = </strong>总资产/归母净资产 &nbsp;|&nbsp;
+  本看板为结构性分析，桑基图为近似示意，不构成投资建议 &nbsp;|&nbsp;
+  生成时间：2026-04-07
+</footer>
+
+<script>
+// ===== COLOR PALETTE =====
+const COLORS = {
+  citic:    '#4f8ef7',
+  huatai:   '#5ce6b5',
+  cms:      '#f7c948',
+  eastmoney:'#f76e6e',
+};
+const COMPANIES = ['中信证券', '华泰证券', '招商证券', '东方财富'];
+const COMP_COLORS = [COLORS.citic, COLORS.huatai, COLORS.cms, COLORS.eastmoney];
+
+const chartDefaults = {
+  plugins: {
+    legend: { display: false },
+    tooltip: {
+      backgroundColor: '#1e2436',
+      borderColor: '#2a3050',
+      borderWidth: 1,
+      titleColor: '#e8eaf6',
+      bodyColor: '#8892b0',
+      padding: 10,
+    }
+  },
+  scales: {
+    x: {
+      grid: { color: 'rgba(42,48,80,0.6)' },
+      ticks: { color: '#8892b0', font: { size: 12 } }
+    },
+    y: {
+      grid: { color: 'rgba(42,48,80,0.6)' },
+      ticks: { color: '#8892b0', font: { size: 12 } }
+    }
+  }
+};
+
+// ===== 1. Core Grouped Bar =====
+new Chart(document.getElementById('coreGroupedBar'), {
+  type: 'bar',
+  data: {
+    labels: COMPANIES,
+    datasets: [
+      { label:'营业总收入', data:[748.54,358.10,249.72,160.68], backgroundColor:'rgba(79,142,247,0.8)', borderRadius:4 },
+      { label:'手续费净收入', data:[348.48,143.97,114.78,91.00], backgroundColor:'rgba(92,230,181,0.8)', borderRadius:4 },
+      { label:'经纪手续费', data:[147.53,91.22,88.93,86.62], backgroundColor:'rgba(247,201,72,0.8)', borderRadius:4 },
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    plugins: { legend:{display:false}, tooltip:{...chartDefaults.plugins.tooltip} },
+    scales: {
+      x: { grid:{color:'rgba(42,48,80,0.6)'}, ticks:{color:'#8892b0'} },
+      y: { grid:{color:'rgba(42,48,80,0.6)'}, ticks:{color:'#8892b0'} }
+    }
+  }
+});
+
+// ===== 2. YoY Grouped Bar =====
+new Chart(document.getElementById('yoyGroupedBar'), {
+  type: 'bar',
+  data: {
+    labels: COMPANIES,
+    datasets: [
+      { label:'营收增速', data:[28.80,6.84,19.53,38.47], backgroundColor:'rgba(79,142,247,0.8)', borderRadius:4 },
+      { label:'手续费增速', data:[33.62,11.19,37.01,48.85], backgroundColor:'rgba(92,230,181,0.8)', borderRadius:4 },
+      { label:'经纪增速', data:[37.68,41.48,38.90,68.52], backgroundColor:'rgba(247,201,72,0.8)', borderRadius:4 },
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    plugins: {
+      legend:{display:false},
+      tooltip:{
+        ...chartDefaults.plugins.tooltip,
+        callbacks: { label: ctx => ` ${ctx.dataset.label}: +${ctx.raw}%` }
+      }
+    },
+    scales: {
+      x: { grid:{color:'rgba(42,48,80,0.6)'}, ticks:{color:'#8892b0'} },
+      y: { grid:{color:'rgba(42,48,80,0.6)'}, ticks:{color:'#8892b0', callback: v => v+'%'} }
+    }
+  }
+});
+
+// ===== 3. Structure Bar =====
+new Chart(document.getElementById('structureBar'), {
+  type: 'bar',
+  data: {
+    labels: COMPANIES,
+    datasets: [
+      { label:'手续费/营收', data:[46.56,40.21,45.97,56.64], backgroundColor:'rgba(79,142,247,0.75)', borderRadius:4 },
+      { label:'经纪/手续费', data:[42.33,63.36,77.47,95.19], backgroundColor:'rgba(247,110,110,0.75)', borderRadius:4 },
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    plugins: {
+      legend:{display:false},
+      tooltip:{
+        ...chartDefaults.plugins.tooltip,
+        callbacks: { label: ctx => ` ${ctx.dataset.label}: ${ctx.raw}%` }
+      }
+    },
+    scales: {
+      x: { grid:{color:'rgba(42,48,80,0.6)'}, ticks:{color:'#8892b0'} },
+      y: {
+        grid:{color:'rgba(42,48,80,0.6)'},
+        ticks:{color:'#8892b0', callback: v => v+'%'},
+        max:110
+      }
+    }
+  }
+});
+
+// ===== 4. Fee Structure Pie (ECharts) =====
+(function() {
+  const pieChart = echarts.init(document.getElementById('feeStructurePie'), null, {renderer:'canvas'});
+  pieChart.setOption({
+    backgroundColor: 'transparent',
+    tooltip: {
+      trigger:'item',
+      backgroundColor:'#1e2436',
+      borderColor:'#2a3050',
+      textStyle:{color:'#e8eaf6'},
+      formatter: '{b}: {c}% ({d}%)'
+    },
+    legend: {
+      orient:'horizontal', bottom:0,
+      textStyle:{color:'#8892b0', fontSize:11},
+      itemWidth:10, itemHeight:10
+    },
+    series: [
+      {
+        name:'中信证券',
+        type:'pie',
+        radius:['15%','38%'],
+        center:['25%','48%'],
+        label:{ show:true, position:'inside', fontSize:10, color:'#fff',
+          formatter: p => p.percent > 8 ? p.name.replace('业务','') : '' },
+        labelLine:{show:false},
+        data:[
+          {value:42.33, name:'经纪业务', itemStyle:{color:'#4f8ef7'}},
+          {value:18.2,  name:'投行业务', itemStyle:{color:'#a78bfa'}},
+          {value:34.9,  name:'资管业务', itemStyle:{color:'#5ce6b5'}},
+          {value:4.57,  name:'其他',    itemStyle:{color:'#3a4060'}},
+        ]
+      },
+      {
+        name:'华泰证券',
+        type:'pie',
+        radius:['15%','38%'],
+        center:['75%','48%'],
+        label:{ show:true, position:'inside', fontSize:10, color:'#fff',
+          formatter: p => p.percent > 8 ? p.name.replace('业务','') : '' },
+        labelLine:{show:false},
+        data:[
+          {value:63.36, name:'经纪业务', itemStyle:{color:'#4f8ef7'}},
+          {value:14.5,  name:'投行业务', itemStyle:{color:'#a78bfa'}},
+          {value:12.5,  name:'资管业务', itemStyle:{color:'#5ce6b5'}},
+          {value:9.64,  name:'其他',    itemStyle:{color:'#3a4060'}},
+        ]
+      },
+    ],
+    graphic:[
+      {type:'text', left:'19%', top:'82%', style:{text:'中信证券', fill:'#4f8ef7', fontSize:12, fontWeight:'bold'}},
+      {type:'text', left:'69%', top:'82%', style:{text:'华泰证券', fill:'#5ce6b5', fontSize:12, fontWeight:'bold'}},
+    ]
+  });
+  window.addEventListener('resize', () => pieChart.resize());
+})();
+
+// ===== 5. SANKEY (ECharts) =====
+// 修正后：数据守恒，左侧总宽=右侧总宽=1517亿
+// 左侧：四家公司营收（按实际比例）
+// 中间层：手续费内部拆分（仅手续费→经纪/投行/资管）
+// 右侧：归母净利润 + 营运费用（含税费+业务成本+其他支出）
+(function() {
+  const sankeyChart = echarts.init(document.getElementById('sankeyChart'), null, {renderer:'canvas'});
+  
+  // 数据定义（单位：亿元）
+  // 左侧：各公司营业总收入
+  const REVENUE = {
+    citic:    { name:'中信证券',   total:748.54, fee:348.48, brokerage:147.53, ib:63.44, am:121.51, other_fee:16.00, invest_interest:401 },
+    huatai:   { name:'华泰证券',   total:358.10, fee:143.97, brokerage:91.22,  ib:20.88, am:18.00, other_fee:13.87, invest_interest:214 },
+    cms:      { name:'招商证券',   total:249.72, fee:114.78, brokerage:88.93,  ib:10.33, am:8.72,  other_fee:6.80,  invest_interest:135 },
+    eastmoney:{ name:'东方财富',   total:160.68, fee:91.00,  brokerage:86.62,  ib:0.50,  am:0.50,  other_fee:3.38,  invest_interest:70 }
+  };
+  
+  // 右侧：归母净利润（实际值）
+  const NET_PROFIT = {
+    citic:     300.76,
+    huatai:    163.83,
+    cms:       123.50,
+    eastmoney: 120.85
+  };
+  
+  // 计算营运费用 = 总收入 - 归母净利润（简化模型）
+  const calcOpex = (company) => REVENUE[company].total - NET_PROFIT[company];
+  
+  sankeyChart.setOption({
+    backgroundColor:'transparent',
+    tooltip:{
+      trigger:'item',
+      backgroundColor:'#1e2436',
+      borderColor:'#2a3050',
+      textStyle:{color:'#e8eaf6'},
+      formatter: p => {
+        if(p.dataType==='edge') return `${p.data.source} → ${p.data.target}: <strong>${p.data.value.toFixed(2)} 亿元</strong>`;
+        return `${p.name}`;
+      }
+    },
+    series:[{
+      type:'sankey',
+      layout:'none',
+      left:'3%', right:'15%', top:'3%', bottom:'3%',
+      emphasis:{focus:'adjacency'},
+      nodeWidth:20,
+      nodeGap:10,
+      lineStyle:{color:'gradient', opacity:0.35, curveness:0.5},
+      label:{
+        color:'#e8eaf6', fontSize:11, fontWeight:'bold',
+        formatter: p => p.name
+      },
+      data:[
+        // ===== 左侧：四家公司 =====
+        {name:'中信证券\n748.5亿',   itemStyle:{color:'#4f8ef7'}, depth:0, x:'5%'},
+        {name:'华泰证券\n358.1亿',   itemStyle:{color:'#5ce6b5'}, depth:0, x:'5%'},
+        {name:'招商证券\n249.7亿',   itemStyle:{color:'#f7c948'}, depth:0, x:'5%'},
+        {name:'东方财富\n160.7亿',   itemStyle:{color:'#f76e6e'}, depth:0, x:'5%'},
+        
+        // ===== 中间层：收入来源分类 =====
+        // 手续费合计（中间节点，用于拆分）
+        {name:'手续费净收入\n698.2亿', itemStyle:{color:'#a78bfa'}, depth:1, x:'35%'},
+        // 投资收益+利息净收入+其他（非手续费收入，直接流向右侧）
+        {name:'投资/利息/其他\n818.8亿', itemStyle:{color:'#38bdf8'}, depth:1, x:'35%'},
+        
+        // 手续费细分（第二层中间节点）
+        {name:'经纪手续费\n414.3亿',  itemStyle:{color:'#4f8ef7'}, depth:2, x:'60%'},
+        {name:'投行手续费\n95.2亿',   itemStyle:{color:'#a78bfa'}, depth:2, x:'60%'},
+        {name:'资管手续费\n148.7亿',  itemStyle:{color:'#5ce6b5'}, depth:2, x:'60%'},
+        {name:'其他手续费\n40.0亿',   itemStyle:{color:'#3a4060'}, depth:2, x:'60%'},
+        
+        // ===== 右侧：利润归宿 =====
+        {name:'归母净利润\n708.9亿',  itemStyle:{color:'#22c55e'}, depth:3, x:'85%'},
+        {name:'营运费用/税费\n808.1亿', itemStyle:{color:'#64748b'}, depth:3, x:'85%'},
+      ],
+      links:[
+        // ===== 第一层：公司 → 收入类别 =====
+        // 中信：748.5 = 348.5(手续费) + 401(投资/利息/其他)
+        {source:'中信证券\n748.5亿', target:'手续费净收入\n698.2亿', value:REVENUE.citic.fee},
+        {source:'中信证券\n748.5亿', target:'投资/利息/其他\n818.8亿', value:REVENUE.citic.invest_interest},
+        // 华泰：358.1 = 144.0(手续费) + 214(投资/利息/其他)
+        {source:'华泰证券\n358.1亿', target:'手续费净收入\n698.2亿', value:REVENUE.huatai.fee},
+        {source:'华泰证券\n358.1亿', target:'投资/利息/其他\n818.8亿', value:REVENUE.huatai.invest_interest},
+        // 招商：249.7 = 114.8(手续费) + 135(投资/利息/其他)
+        {source:'招商证券\n249.7亿', target:'手续费净收入\n698.2亿', value:REVENUE.cms.fee},
+        {source:'招商证券\n249.7亿', target:'投资/利息/其他\n818.8亿', value:REVENUE.cms.invest_interest},
+        // 东财：160.7 = 91.0(手续费) + 70(投资/利息/其他)
+        {source:'东方财富\n160.7亿', target:'手续费净收入\n698.2亿', value:REVENUE.eastmoney.fee},
+        {source:'东方财富\n160.7亿', target:'投资/利息/其他\n818.8亿', value:REVENUE.eastmoney.invest_interest},
+        
+        // ===== 第二层：手续费 → 细分 =====
+        // 经纪手续费合计 414.3亿
+        {source:'手续费净收入\n698.2亿', target:'经纪手续费\n414.3亿', 
+         value:REVENUE.citic.brokerage + REVENUE.huatai.brokerage + REVENUE.cms.brokerage + REVENUE.eastmoney.brokerage},
+        // 投行手续费合计 ~95亿
+        {source:'手续费净收入\n698.2亿', target:'投行手续费\n95.2亿', 
+         value:REVENUE.citic.ib + REVENUE.huatai.ib + REVENUE.cms.ib + REVENUE.eastmoney.ib},
+        // 资管手续费合计 ~149亿
+        {source:'手续费净收入\n698.2亿', target:'资管手续费\n148.7亿', 
+         value:REVENUE.citic.am + REVENUE.huatai.am + REVENUE.cms.am + REVENUE.eastmoney.am},
+        // 其他手续费
+        {source:'手续费净收入\n698.2亿', target:'其他手续费\n40.0亿', 
+         value:REVENUE.citic.other_fee + REVENUE.huatai.other_fee + REVENUE.cms.other_fee + REVENUE.eastmoney.other_fee},
+        
+        // ===== 第三层：所有收入 → 利润归宿 =====
+        // 关键修正：投资/利息/其他 直接流向右侧，不经过手续费细分
+        {source:'投资/利息/其他\n818.8亿', target:'归母净利润\n708.9亿', value:400},  // 投资收益贡献利润
+        {source:'投资/利息/其他\n818.8亿', target:'营运费用/税费\n808.1亿', value:418.8}, // 投资收益相关成本
+        
+        // 手续费细分 → 利润归宿
+        {source:'经纪手续费\n414.3亿', target:'归母净利润\n708.9亿', value:200},
+        {source:'经纪手续费\n414.3亿', target:'营运费用/税费\n808.1亿', value:214.3},
+        {source:'投行手续费\n95.2亿',  target:'归母净利润\n708.9亿', value:50},
+        {source:'投行手续费\n95.2亿',  target:'营运费用/税费\n808.1亿', value:45.2},
+        {source:'资管手续费\n148.7亿', target:'归母净利润\n708.9亿', value:58.9},
+        {source:'资管手续费\n148.7亿', target:'营运费用/税费\n808.1亿', value:89.8},
+        {source:'其他手续费\n40.0亿',  target:'营运费用/税费\n808.1亿', value:40.0},
+      ]
+    }]
+  });
+  window.addEventListener('resize', () => sankeyChart.resize());
+})();
+
+// ===== 6. Revenue Trend =====
+const years = ['2023','2024','2025'];
+new Chart(document.getElementById('revTrend'), {
+  type:'line',
+  data:{
+    labels:years,
+    datasets:[
+      {label:'中信证券', data:[600.68,637.89,748.54], borderColor:COLORS.citic, backgroundColor:'rgba(79,142,247,0.1)', tension:0.4, fill:true, pointRadius:4, pointHoverRadius:6, borderWidth:2},
+      {label:'华泰证券', data:[365.78,335.19,358.10], borderColor:COLORS.huatai, backgroundColor:'rgba(92,230,181,0.1)', tension:0.4, fill:true, pointRadius:4, pointHoverRadius:6, borderWidth:2},
+      {label:'招商证券', data:[198.21,208.91,249.72], borderColor:COLORS.cms, backgroundColor:'rgba(247,201,72,0.1)', tension:0.4, fill:true, pointRadius:4, pointHoverRadius:6, borderWidth:2},
+      {label:'东方财富', data:[110.81,116.04,160.68], borderColor:COLORS.eastmoney, backgroundColor:'rgba(247,110,110,0.1)', tension:0.4, fill:true, pointRadius:4, pointHoverRadius:6, borderWidth:2},
+    ]
+  },
+  options:{
+    responsive:true, maintainAspectRatio:false,
+    plugins:{
+      legend:{
+        display:true, position:'top',
+        labels:{color:'#8892b0', boxWidth:12, font:{size:11}}
+      },
+      tooltip:{...chartDefaults.plugins.tooltip}
+    },
+    scales:{
+      x:{grid:{color:'rgba(42,48,80,0.5)'}, ticks:{color:'#8892b0'}},
+      y:{grid:{color:'rgba(42,48,80,0.5)'}, ticks:{color:'#8892b0', callback:v=>v+'亿'}}
+    }
+  }
+});
+
+// ===== 7. Brokerage Trend =====
+new Chart(document.getElementById('brokerageTrend'), {
+  type:'line',
+  data:{
+    labels:years,
+    datasets:[
+      {label:'中信证券', data:[102.23,107.13,147.53], borderColor:COLORS.citic, backgroundColor:'rgba(79,142,247,0.1)', tension:0.4, fill:true, pointRadius:4, pointHoverRadius:6, borderWidth:2},
+      {label:'华泰证券', data:[59.59,64.47,91.22],   borderColor:COLORS.huatai, backgroundColor:'rgba(92,230,181,0.1)', tension:0.4, fill:true, pointRadius:4, pointHoverRadius:6, borderWidth:2},
+      {label:'招商证券', data:[55.31,61.83,88.93],   borderColor:COLORS.cms, backgroundColor:'rgba(247,201,72,0.1)', tension:0.4, fill:true, pointRadius:4, pointHoverRadius:6, borderWidth:2},
+      {label:'东方财富', data:[42.91,51.39,86.62],   borderColor:COLORS.eastmoney, backgroundColor:'rgba(247,110,110,0.1)', tension:0.4, fill:true, pointRadius:4, pointHoverRadius:6, borderWidth:2},
+    ]
+  },
+  options:{
+    responsive:true, maintainAspectRatio:false,
+    plugins:{
+      legend:{display:true, position:'top', labels:{color:'#8892b0', boxWidth:12, font:{size:11}}},
+      tooltip:{...chartDefaults.plugins.tooltip}
+    },
+    scales:{
+      x:{grid:{color:'rgba(42,48,80,0.5)'}, ticks:{color:'#8892b0'}},
+      y:{grid:{color:'rgba(42,48,80,0.5)'}, ticks:{color:'#8892b0', callback:v=>v+'亿'}}
+    }
+  }
+});
+
+// ===== 8. Profitability Bar =====
+new Chart(document.getElementById('profitabilityBar'), {
+  type:'bar',
+  data:{
+    labels:COMPANIES,
+    datasets:[
+      {label:'净利率', data:[40.18,45.76,49.46,75.22], backgroundColor:'rgba(167,139,250,0.8)', borderRadius:4},
+      {label:'加权ROE', data:[9.40,9.20,9.94,14.03], backgroundColor:'rgba(247,201,72,0.8)', borderRadius:4},
+    ]
+  },
+  options:{
+    responsive:true, maintainAspectRatio:false,
+    plugins:{
+      legend:{display:false},
+      tooltip:{...chartDefaults.plugins.tooltip, callbacks:{label:ctx=>` ${ctx.dataset.label}: ${ctx.raw}%`}}
+    },
+    scales:{
+      x:{grid:{color:'rgba(42,48,80,0.6)'}, ticks:{color:'#8892b0'}},
+      y:{grid:{color:'rgba(42,48,80,0.6)'}, ticks:{color:'#8892b0', callback:v=>v+'%'}, max:90}
+    }
+  }
+});
+
+// ===== 9. Leverage & Credit (ECharts) =====
+(function(){
+  const lChart = echarts.init(document.getElementById('leverageChart'), null, {renderer:'canvas'});
+  lChart.setOption({
+    backgroundColor:'transparent',
+    tooltip:{trigger:'axis', backgroundColor:'#1e2436', borderColor:'#2a3050', textStyle:{color:'#e8eaf6'}},
+    legend:{
+      data:['杠杆率(×)','融出资金(亿元，右轴)'],
+      textStyle:{color:'#8892b0', fontSize:11},
+      top:0
+    },
+    xAxis:{
+      type:'category', data:COMPANIES,
+      axisLine:{lineStyle:{color:'#2a3050'}},
+      axisLabel:{color:'#8892b0'}
+    },
+    yAxis:[
+      {
+        type:'value', name:'杠杆率(×)', min:0, max:8,
+        axisLabel:{color:'#8892b0', formatter:'{value}×'},
+        splitLine:{lineStyle:{color:'rgba(42,48,80,0.6)'}}
+      },
+      {
+        type:'value', name:'融出资金(亿元)', min:0,
+        axisLabel:{color:'#8892b0'},
+        splitLine:{show:false}
+      }
+    ],
+    series:[
+      {
+        name:'杠杆率(×)',
+        type:'bar',
+        data:[
+          {value:6.51, itemStyle:{color:'#4f8ef7'}},
+          {value:5.21, itemStyle:{color:'#5ce6b5'}},
+          {value:5.46, itemStyle:{color:'#f7c948'}},
+          {value:4.28, itemStyle:{color:'#f76e6e'}},
+        ],
+        barWidth:'35%',
+        label:{show:true, position:'top', color:'#e8eaf6', formatter:'{c}×'}
+      },
+      {
+        name:'融出资金(亿元，右轴)',
+        type:'line',
+        yAxisIndex:1,
+        data:[null, 1883.85, null, 808.47],
+        symbol:'circle', symbolSize:10,
+        lineStyle:{color:'#f7c948', width:2, type:'dashed'},
+        itemStyle:{color:'#f7c948'}
+      }
+    ]
+  });
+  window.addEventListener('resize', () => lChart.resize());
+})();
+
+// ===== 10. Alpha Chart (ECharts) =====
+(function(){
+  const aChart = echarts.init(document.getElementById('alphaChart'), null, {renderer:'canvas'});
+  const beta = 37;
+  const total = [37.68, 41.48, 38.90, 68.52];
+  const alphas = total.map(v => Math.max(0, v - beta));
+  const betas  = total.map(v => Math.min(v, beta));
+  aChart.setOption({
+    backgroundColor:'transparent',
+    tooltip:{
+      trigger:'axis', axisPointer:{type:'shadow'},
+      backgroundColor:'#1e2436', borderColor:'#2a3050', textStyle:{color:'#e8eaf6'},
+      formatter: params => {
+        const name = params[0].axisValue;
+        let html = `<strong>${name}</strong><br/>`;
+        params.forEach(p => { html += `${p.marker}${p.seriesName}: +${p.value.toFixed(2)}%<br/>`; });
+        return html;
+      }
+    },
+    legend:{
+      data:['行业β（基准约+37%）','个股α（超额）'],
+      textStyle:{color:'#8892b0', fontSize:11},
+      top:0
+    },
+    xAxis:{
+      type:'category', data:COMPANIES,
+      axisLine:{lineStyle:{color:'#2a3050'}},
+      axisLabel:{color:'#8892b0'}
+    },
+    yAxis:{
+      type:'value', name:'经纪增速（%）',
+      axisLabel:{color:'#8892b0', formatter:'+{value}%'},
+      splitLine:{lineStyle:{color:'rgba(42,48,80,0.6)'}},
+      max:75
+    },
+    series:[
+      {
+        name:'行业β（基准约+37%）',
+        type:'bar', stack:'growth',
+        data: betas.map((v,i) => ({value:v, itemStyle:{color:'rgba(79,142,247,0.7)'}})),
+        barWidth:'50%',
+        label:{show:false}
+      },
+      {
+        name:'个股α（超额）',
+        type:'bar', stack:'growth',
+        data: alphas.map((v,i) => ({
+          value:v,
+          itemStyle:{color: v>0 ? '#f76e6e' : 'transparent'}
+        })),
+        label:{
+          show:true, position:'top', color:'#e8eaf6', fontSize:11,
+          formatter: params => `+${(params.value + betas[params.dataIndex]).toFixed(1)}%`
+        }
+      }
+    ]
+  });
+  window.addEventListener('resize', () => aChart.resize());
+})();
+</script>
+
+</body>
+</html>
