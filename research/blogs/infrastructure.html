@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>全球AI算力基础设施产业链研究——从资本开支到产业价值分配</title>
+<style>
+*{box-sizing:border-box}html{--ink:#142e41;--teal:#e8943a;--mint:#67bfb2;--rule:#cfddde;--muted:#516976;--paper:#f1f6f5}
+body{margin:0;background:#0c1015;color:var(--ink);font:17px/1.83 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:964px;margin:auto;padding:0 40px 70px}header{padding-top:44px;border-top:6px solid var(--teal)}
+.kicker,nav,small,figcaption,footer{font-size:14px;color:var(--muted)}.kicker{display:flex;justify-content:space-between;gap:15px;letter-spacing:1px}
+h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(30px,4.5vw,47px);line-height:1.36;margin:26px 0 20px;letter-spacing:-.03em}h1 span{display:block;color:var(--teal);font-size:.74em;margin-top:6px}
+.lead{font-size:19px;line-height:1.8}nav{display:flex;gap:12px 30px;flex-wrap:wrap;margin:25px 0 0;border-top:1px solid var(--rule);padding:13px 0}a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}sup{line-height:0;font-size:.68em;margin-left:3px}
+section,footer{border-top:1px solid var(--ink);margin-top:48px;padding-top:26px}section:first-of-type{margin-top:0}
+h2{font-size:29px;line-height:1.45;margin-bottom:14px}h2 i{color:var(--teal);font:600 20px Georgia;margin-right:14px}h3{font-size:20px;margin:26px 0 7px}p+p{margin-top:13px}
+figure{margin:22px 0;padding:21px 24px;background:var(--paper);border-radius:5px;break-inside:avoid}
+figcaption{margin-top:13px;line-height:1.6}figure>b{display:block;margin-bottom:12px}em{color:var(--teal);font-style:normal;font-weight:650}
+.row{display:grid;grid-template-columns:122px 1fr 80px;align-items:center;gap:12px;margin:11px 0;font-size:15px}.row b{text-align:right;font-variant-numeric:tabular-nums}.bar{height:18px;background:#2b3948}.bar div{height:100%;background:var(--teal)}.bar .navy{background:#6794bc}.bar .gold{background:#c9a84c}
+.stack{display:flex;height:54px;font-size:20px;color:white;align-items:stretch;font-weight:700;margin:16px 0}.stack span{display:grid;place-items:center}.key{display:flex;flex-wrap:wrap;gap:5px 23px;font-size:15px}.key b{margin-right:6px}
+table{width:100%;border-collapse:collapse;margin:15px 0;font-size:15px;line-height:1.65}td,th{text-align:left;padding:11px 10px;vertical-align:top;border-bottom:1px solid var(--rule)}th{color:var(--muted);background:var(--paper);font-weight:600}td:first-child{font-weight:600;width:19%}tr{break-inside:avoid}.nums :is(th,td):not(:first-child){text-align:right;font-variant-numeric:tabular-nums}.nums td:first-child{width:34%}
+.note{border-left:3px solid var(--teal);padding-left:15px;margin:18px 0;color:#c8d8e5}
+.flow{display:flex;align-items:center;justify-content:space-between;gap:9px}.flow div{flex:1;text-align:center;border:1px solid #324254;background:#0c1015;padding:10px 3px;font-size:14px}.flow b{display:block;font-size:19px;color:var(--teal)}.flow i{font-style:normal;color:var(--muted)}
+.chain{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.chain div{background:#0c1015;padding:12px;font-size:14px;border-top:3px solid var(--teal)}.chain b{display:block;font-size:16px}.layer{text-align:center;background:#214459;color:white;padding:11px;font-weight:600}.layer.end{background:var(--teal)}.arrow{font-size:14px;text-align:center;padding:5px;color:var(--muted)}
+footer li{margin-bottom:5px;overflow-wrap:anywhere}footer ol{padding-left:24px}li:target{background:#4d361d}small{display:block}
+@media(max-width:650px){main{padding:0 17px 35px}header{padding-top:20px}body{font-size:16px}.lead{font-size:17px}h1{font-size:clamp(20px,5.75vw,27px)}h1 span{font-size:.88em}h2{font-size:23px}h3{font-size:18px}.kicker,nav,small,figcaption{font-size:12px}nav{gap:7px 15px}figure{padding:16px 12px}.row{grid-template-columns:85px 1fr 57px;font-size:13px;gap:6px}.stack{height:43px;font-size:16px}table{font-size:13px}td,th{padding:8px 4px;overflow-wrap:anywhere}.flow{flex-direction:column;gap:1px}.flow div{width:100%;padding:5px}.flow b{display:inline;margin-right:8px}.flow i{transform:rotate(90deg);line-height:18px}.chain{grid-template-columns:1fr;gap:6px}.chain div{padding:7px 10px}.key{font-size:13px}.layer{font-size:14px}}
+@media print{*{print-color-adjust:exact;-webkit-print-color-adjust:exact}main{padding:0}body{font-size:11pt}nav{display:none}h2,h3{break-after:avoid}section{margin-top:21px}figure,table{font-size:10pt}footer{break-before:page}}
+#a .cg{display:grid;grid-template-columns:98px 1fr;align-items:center;padding:10px 0;border-bottom:1px solid var(--rule);break-inside:avoid}
+#a .cg>b{font-size:15px}#a .cr{display:grid;grid-template-columns:48px 1fr 76px;align-items:center;font:14px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums;color:#a8bbce}
+#a .cr div{background:#273646;height:13px;position:relative}#a .cr i{display:block;background:#8198ac;height:100%}#a .c1 i{background:#6599cc}#a .cr:last-child i{background:var(--teal)}#a .cr strong{text-align:right;color:var(--ink)}
+#a .capratio .cr div:after{content:"";position:absolute;left:62.5%;top:-4px;bottom:-4px;border-left:1.5px dashed #f9c580}
+#a .capratio .cg:nth-of-type(-n+2) .cr:last-child i{background:#e57463}
+#a .nums td:first-child{width:23%}#a .nums tr:last-child{background:var(--paper);font-weight:700}
+#a h3{margin-top:34px}#a .split{display:grid;grid-template-columns:1fr 1fr;gap:20px}#a .split .cg{display:block}#a .split .cr{grid-template-columns:45px 1fr 68px}
+#caRefs ol{list-style:none;padding:0;columns:2;column-gap:25px}#caRefs li{break-inside:avoid}#a sup a{white-space:nowrap}
+@media(max-width:610px){#a .cg{display:block;padding:6px 0}#a .cr{grid-template-columns:40px 1fr 61px;font-size:12px}#a .cg>b{font-size:14px}#a .split{display:block}#a .nums td,#a .nums th{font-size:12px;padding:8px 2px}#caRefs ol{columns:1}}
+
+html{scroll-behavior:smooth;scroll-padding-top:24px;--ink:#d4cfc8;--teal:#e8943a;--rule:#293848;--paper:#131d28;--muted:#9caec0}
+body{background:#0c1015;font-family:'Source Han Serif CN','Noto Serif SC','STSong',Georgia,serif}
+#read{height:2px;position:fixed;top:0;left:0;z-index:12;background:linear-gradient(90deg,#e8943a,#c9a84c)}
+header{border:0;text-align:center;background-image:linear-gradient(#3b82c40a 1px,transparent 1px),linear-gradient(90deg,#3b82c40a 1px,transparent 1px);background-size:48px 48px;padding:34px 0 24px}
+.kicker{justify-content:center;flex-wrap:wrap;color:var(--teal);font:12px/1.6 Menlo,monospace;letter-spacing:.08em}
+h1,h2,h3{color:#eae3d8;text-wrap:balance}h1{font-size:clamp(28px,4.4vw,50px);font-weight:900}h1 span{font:400 18px/1.6 -apple-system,sans-serif;color:var(--muted);margin:12px auto 28px}
+.lead{text-align:left;font-size:18px;line-height:1.95}
+nav,.tools,figure,table,footer,small,.paths,.briefs{font-family:-apple-system,'PingFang SC',sans-serif}
+.tools{display:flex;justify-content:space-between;gap:12px;padding:19px 0;font-size:14px;border-bottom:1px solid var(--rule)}
+nav a{color:#aabac9}nav a:hover,nav a.current{color:var(--teal)}
+article+article,section,footer{border-color:var(--rule)}
+figure{border:1px solid var(--rule);overflow-x:auto}figure>b{color:#efb570}
+.table-wrap{overflow:auto;max-width:100%}table{min-width:490px}.panel table{min-width:315px}
+.stack span,.layer.end{color:#10151c}.key b{filter:brightness(1.4)}
+@media(min-width:1180px){body{padding-right:200px}nav{position:fixed;top:0;right:0;width:200px;height:100vh;flex-direction:column;background:#090d12;border-left:1px solid var(--rule);margin:0;padding:52px 20px;text-align:left;gap:20px;font-size:13px;z-index:10}nav:before{content:"CONTENTS";font:10px Menlo,monospace;letter-spacing:.22em;color:var(--teal);padding-bottom:14px;border-bottom:1px solid var(--rule)}}
+@media(max-width:680px){.lead{font-size:16px}h1 span{font-size:16px}.kicker{gap:5px}header{padding:22px 0 10px}nav{justify-content:center}figure{padding:12px}h2{overflow-wrap:anywhere}.panel,.split>div,.twogrid>div{min-width:0}.tools{font-size:13px}}
+@media print{nav,.tools,#read{display:none}body{padding:0}.table-wrap,figure{overflow:visible}}
+</style>
+<body><main id="top"><div id="read"></div><div class="tools"><a href="../index.html?lang=zh#blogs">← 研究与项目</a></div>
+<header><div class="kicker"><b>全球科技产业研究　/　01</b><span>2026 年 12 月 30 日</span></div>
+<h1>全球 AI 算力基础设施产业链研究<span>从资本开支到产业价值分配</span></h1>
+<p class="lead">全球 AI 基础设施每投入 100 美元，哪些企业能拿到订单？从订单到利润，又有多少钱能留下来？本文从数据中心的采购清单出发，沿着芯片、网络和供电散热三条线，找出影响供应商盈利的关键条件。</p>
+<nav><a href="#a">01　需求来源</a><a href="#b">02　资金去向</a><a href="#c">03　全球供应</a><a href="#d">04　盈利能力</a><a href="#e">05　研究选择</a></nav></header>
+<section id="a"><h2><i>01</i>需求从哪里来？</h2>
+<p><strong>全球算力采购由两类需求推动。</strong>亚马逊、微软、谷歌等云平台把计算、存储和模型服务卖给客户。Meta 这类互联网平台主要把算力用在自己的推荐系统、广告和 AI 产品上。两者都买服务器，检验投资回报却要看不同的收入。</p>
+<p class="note"><b>本章判断</b>　未来一两年，大型平台仍有理由维持高投入，但把近期接近翻倍的增速延续下去，资金压力会很大。2026 年前三季度，四家美国平台合计现金购建支出增长 <em>93.0%</em>，经营现金流仅增长 <em>24.0%</em>。其中亚马逊、Alphabet 的当期购建支出已经超过当期经营现金流。</p>
+<h3>1.1　谁在投？先看三个完整自然年</h3>
+<p>按 Synergy 的统计，2026 年第三季度，AWS、微软和谷歌分别占全球云基础设施服务市场的 26%、19% 和 16%，合计约 61%。这是服务收入份额。下图选这三家集团，再加入主要为自身业务建设算力的 Meta 作为对照。四家合计仅代表样本。<sup><a href="#ca1" title="Synergy｜2026 Q3 全球云基础设施服务市场">[A1]</a></sup></p>
+<figure><b>图 1A　亚马逊投入最多，Alphabet 三年间扩张最快</b>
+<small>集团现金购建支出　·　亿美元　·　各年 1—12 月　·　四组等比例</small>
+<div class="cg"><b>亚马逊</b><div><div class="cr c0"><span>2023</span><div><i style="width:37.66357142857143%"></i></div><strong>527.3</strong></div><div class="cr c1"><span>2024</span><div><i style="width:59.285%"></i></div><strong>830.0</strong></div><div class="cr c2"><span>2025</span><div><i style="width:94.15642857142858%"></i></div><strong>1,318.2</strong></div></div></div><div class="cg"><b>Alphabet</b><div><div class="cr c0"><span>2023</span><div><i style="width:23.036428571428573%"></i></div><strong>322.5</strong></div><div class="cr c1"><span>2024</span><div><i style="width:37.525%"></i></div><strong>525.4</strong></div><div class="cr c2"><span>2025</span><div><i style="width:65.31928571428571%"></i></div><strong>914.5</strong></div></div></div><div class="cg"><b>微软</b><div><div class="cr c0"><span>2023</span><div><i style="width:25.144285714285715%"></i></div><strong>352.0</strong></div><div class="cr c1"><span>2024</span><div><i style="width:39.68%"></i></div><strong>555.5</strong></div><div class="cr c2"><span>2025</span><div><i style="width:59.35285714285714%"></i></div><strong>830.9</strong></div></div></div><div class="cg"><b>Meta</b><div><div class="cr c0"><span>2023</span><div><i style="width:19.317857142857143%"></i></div><strong>270.5</strong></div><div class="cr c1"><span>2024</span><div><i style="width:26.611428571428572%"></i></div><strong>372.6</strong></div><div class="cr c2"><span>2025</span><div><i style="width:49.77928571428571%"></i></div><strong>696.9</strong></div></div></div>
+<figcaption>四家年度合计依次为 1,472.3、2,283.4、3,760.5 亿美元。微软按自然年换算。取现金流量表购建固定资产的现金流出绝对值，不扣出售资产回款，不加未付现的融资租赁。<sup><a href="#ca2" title="亚马逊｜2025 年报">[A2]</a></sup><sup><a href="#ca4" title="Alphabet｜2025 年报">[A4]</a></sup><sup><a href="#ca6" title="微软｜FY24 Q2">[A6]</a></sup><sup><a href="#ca7" title="微软｜FY24 Q4">[A7]</a></sup><sup><a href="#ca8" title="微软｜FY26 Q2">[A8]</a></sup><sup><a href="#ca9" title="微软｜FY26 Q4">[A9]</a></sup><sup><a href="#ca11" title="Meta｜2025 年报">[A11]</a></sup></figcaption></figure>
+<p>2023 至 2025 年，四家投入合计升至原来的 <b>2.55 倍</b>。亚马逊多投约 791 亿美元，占四家新增投入的约 35%。Alphabet 从约 323 亿升至 914 亿美元，增至原来的 2.84 倍。若只看 2025 年同比，则是 Meta 增长最快，达到 87.1%。</p>
+<p><strong>能把这些钱全部算进 AI 吗？</strong> 亚马逊还建设仓储配送网络，谷歌和微软还要支持通用云服务。按集团现金支出比较可以看出投资力度，无法从中直接读出 AI 芯片采购额。部分企业另披露包含融资租赁的资本开支，两种数字也可能相差很大。</p>
+<h3>1.2　最近一年，谁在加速？</h3>
+<p>截至 2026 年 12 月 30 日，四家尚未全部公布 2026 自然年业绩。下表只比较两个年度的前九个月，避免把前三季度与上一整年相除。</p>
+<div class="table-wrap"><table class="nums"><tr><th>亿美元</th><th>2025 前三季</th><th>2026 前三季</th><th>同比</th></tr>
+<tr><td>亚马逊</td><td>923.0</td><td>1,756.7</td><td>+90.3%</td></tr><tr><td>Alphabet</td><td>636.0</td><td>1,319.5</td><td>+107.5%</td></tr><tr><td>微软</td><td>532.2</td><td>1,060.5</td><td>+99.3%</td></tr><tr><td>Meta</td><td>483.1</td><td>830.6</td><td>+71.9%</td></tr><tr><td>四家合计</td><td>2,574.2</td><td>4,967.2</td><td>+93.0%</td></tr></table></div>
+<small>来源为各公司现金流量表。按原值计算后再四舍五入。亚马逊采用购建总支出，区别于公司另列的扣除出售回款和激励后的净额。<sup><a href="#ca3" title="亚马逊｜2026 年三季报">[A3]</a></sup><sup><a href="#ca5" title="Alphabet｜2026 年三季报">[A5]</a></sup><sup><a href="#ca8" title="微软｜FY26 Q2">[A8]</a></sup><sup><a href="#ca9" title="微软｜FY26 Q4">[A9]</a></sup><sup><a href="#ca10" title="微软｜FY27 Q1">[A10]</a></sup><sup><a href="#ca12" title="Meta｜2026 年三季报">[A12]</a></sup></small>
+<p>前三季度四家比上年同期多支付约 <b>2,393 亿美元</b>。其中亚马逊和 Alphabet 合计贡献约 63% 的增量。对于依赖这两家客户的设备供应商，要继续确认项目交付节奏和供应份额，才能估算自身订单。</p>
+<h3>1.3　扩大样本：甲骨文、阿里巴巴和腾讯</h3>
+<p>甲骨文的云基础设施快速扩建。其截至 5 月的三个财年，资本开支从 68.7 亿美元升至 212.2 亿，再升至 <b>556.6 亿美元</b>。2026 财年经营现金流约 319.8 亿美元，购建支出超过经营现金流约 237 亿美元。公司计划以客户预付、客户自带硬件和供应商融资等方式分担前期资金需求。<sup><a href="#ca13" title="Oracle｜FY26 年报">[A13]</a></sup><sup><a href="#ca20" title="Oracle｜FY27 Q2 投资计划">[A20]</a></sup></p>
+<figure><b>图 1B　中国两家主要平台的投入路径</b><small>亿元人民币　·　采用相同金额刻度，财年截止日及资本开支定义不同</small>
+<div class="split"><div class="cg"><b>阿里巴巴 · 3 月末财年</b><div class="cr c0"><span>2024</span><div><i style="width:24.682307692307692%"></i></div><strong>320.9</strong></div><div class="cr c1"><span>2025</span><div><i style="width:66.13230769230769%"></i></div><strong>859.7</strong></div><div class="cr c2"><span>2026</span><div><i style="width:96.97153846153846%"></i></div><strong>1,260.6</strong></div></div><div class="cg"><b>腾讯 · 12 月末自然年</b><div class="cr c0"><span>2023</span><div><i style="width:17.46153846153846%"></i></div><strong>227.0</strong></div><div class="cr c1"><span>2024</span><div><i style="width:55.46153846153846%"></i></div><strong>721.0</strong></div><div class="cr c2"><span>2025</span><div><i style="width:67.92307692307692%"></i></div><strong>883.0</strong></div></div></div>
+<figcaption>阿里巴巴按年报披露的资本开支，含云、电商、物流等。腾讯按资本开支付款，含 IT 设备、软件、数据中心、办公场地及部分知识产权。两者不与上文美元数据相加。<sup><a href="#ca14" title="阿里巴巴｜FY26 年报">[A14]</a></sup><sup><a href="#ca15" title="腾讯｜资本开支付款，第 49 页">[A15]</a></sup></figcaption></figure>
+<p>阿里巴巴 2026 财年投入比前一财年增长约 46.6%，腾讯 2025 年增长约 22.5%。但腾讯仅在 2026 年第三季度就支付了 651 亿元资本开支，还为算力采购支付了大额预付款。<b>预付、设备到货和机房投运往往跨季度</b>，不能把该季付款简单乘四预测全年。<sup><a href="#ca19" title="腾讯｜2026 Q3 业绩">[A19]</a></sup></p>
+<h3>1.4　为什么投？看客户通过什么方式付钱</h3>
+<p>比较同一个季度的业务表现，可以区分外部客户购买算力、企业内部产品消耗算力，以及预先锁定未来容量三种动机。以下增长率都对应 2026 年 7—9 月，业务范围各异，不宜据此给 AI 投资回报排名。</p>
+<div class="table-wrap"><table><tr><th>平台</th><th>已披露的需求信号</th><th>还需要验证什么</th></tr>
+<tr><td>亚马逊</td><td>AWS 季度销售额 460 亿美元，同比增长 39%。技术基础设施投资主要用于支持 AWS。<sup><a href="#ca16" title="亚马逊｜2026 Q3 业绩">[A16]</a></sup><sup><a href="#ca3" title="亚马逊｜2026 年三季报">[A3]</a></sup></td><td>新增容量的上架速度和租用率，AWS 营业利润能否跟上折旧。</td></tr>
+<tr><td>微软</td><td>Azure 收入同比增长 48%。企业应用、模型服务和通用云共同使用基础设施。<sup><a href="#ca10" title="微软｜FY27 Q1">[A10]</a></sup></td><td>客户持续付费使用量、单次推理成本与云业务利润率。</td></tr>
+<tr><td>Alphabet</td><td>Google Cloud 收入 307 亿美元，同比增长 103%。包括 AI 基础设施、AI 解决方案及通用云。<sup><a href="#ca17" title="Alphabet｜2026 Q3 电话会">[A17]</a></sup></td><td>区分 TPU 系统交付与持续租用。出售硬件和按月收取服务费的回款节奏不同。</td></tr>
+<tr><td>阿里巴巴</td><td>AI 云与计算服务收入同比增长 53%，其中 AI 相关产品收入约 179 亿元人民币。<sup><a href="#ca18" title="阿里巴巴｜2026 年 9 月季度业绩">[A18]</a></sup></td><td>扣除计算设备解决方案后，外部客户的持续服务收入能否增长。</td></tr>
+<tr><td>腾讯</td><td>云服务收入同比增长 35%。采购也用于混元模型、WorkBuddy 推理及内部产品。<sup><a href="#ca19" title="腾讯｜2026 Q3 业绩">[A19]</a></sup></td><td>外部云收入与内部使用效率分开看，后者未必形成独立云账单。</td></tr>
+<tr><td>Meta</td><td>AI 参与内容推荐和广告投放。旗下应用广告展示量同比增长 10%。<sup><a href="#ca12" title="Meta｜2026 年三季报">[A12]</a></sup><sup><a href="#ca21" title="Meta｜2026 Q3 业绩">[A21]</a></sup></td><td>广告价格、转化率与增量利润。展示量增长不能全部归功于 AI。</td></tr></table></div>
+<p>以推理为例，假设高峰时每秒有 1,200 个请求，一组设备每秒处理 40 个请求，需要 30 组。若请求量增长 50%，同时软件优化让每组吞吐提升 25%，只需 36 组。<em>业务量增长 50%，设备需求只增长 20%</em>。如果已有 6 组空闲设备，这次增长甚至无需新采购。这里假设服务质量和请求复杂度不变。</p>
+<h3>1.5　这么多钱，还能投多久？</h3>
+<p>先看集团经营活动产生的现金能否覆盖购建支出。用同一时期的现金购建支出除以经营现金流。比率为 80%，表示经营每产生 100 美元现金，购建设备和厂房等就要花 80 美元。超过 100% 时，企业需要动用已有资金、融资或其他现金来源补足差额。</p>
+<figure class="capratio"><b>图 1C　每 100 美元经营现金流，有多少花在资产购建上？</b>
+<small>同为前三季度　·　虚线为 100%　·　橙色表示本期超过 100%</small>
+<div class="cg"><b>亚马逊</b><div><div class="cr c0"><span>2025</span><div><i style="width:67.8215566398213%"></i></div><strong>108.5%</strong></div><div class="cr c1"><span>2026</span><div><i style="width:96.44482216424663%"></i></div><strong>154.3%</strong></div></div></div><div class="cg"><b>Alphabet</b><div><div class="cr c0"><span>2025</span><div><i style="width:35.39056726411482%"></i></div><strong>56.6%</strong></div><div class="cr c1"><span>2026</span><div><i style="width:64.8614027636867%"></i></div><strong>103.8%</strong></div></div></div><div class="cg"><b>微软</b><div><div class="cr c0"><span>2025</span><div><i style="width:26.66275210825023%"></i></div><strong>42.7%</strong></div><div class="cr c1"><span>2026</span><div><i style="width:41.39278353734699%"></i></div><strong>66.2%</strong></div></div></div><div class="cg"><b>Meta</b><div><div class="cr c0"><span>2025</span><div><i style="width:37.936948709572036%"></i></div><strong>60.7%</strong></div><div class="cr c1"><span>2026</span><div><i style="width:53.58497723823975%"></i></div><strong>85.7%</strong></div></div></div>
+<figcaption>四家合计由 64.1% 升至 99.7%，按合计支出除以合计现金流计算。分母包含广告、电商、软件等业务，不能当作 AI 项目投资回报率。<sup><a href="#ca3" title="亚马逊｜2026 年三季报">[A3]</a></sup><sup><a href="#ca5" title="Alphabet｜2026 年三季报">[A5]</a></sup><sup><a href="#ca8" title="微软｜FY26 Q2">[A8]</a></sup><sup><a href="#ca9" title="微软｜FY26 Q4">[A9]</a></sup><sup><a href="#ca10" title="微软｜FY27 Q1">[A10]</a></sup><sup><a href="#ca12" title="Meta｜2026 年三季报">[A12]</a></sup></figcaption></figure>
+<p><strong>四家合计几乎用尽了同期经营现金流，但企业之间差异很大。</strong>微软每 100 美元经营现金流投入约 66 美元，亚马逊约 154 美元。四家资金不能互相调剂，合计数也没有扣除分红、偿债或回购。</p>
+<p>Alphabet 的情况尤其需要拆开看。前三季度支出比经营现金流多约 48 亿美元。管理层披露，第三季度支付了 52 亿美元的欧盟罚款，还为 TPU 系统销售增加了备货。若仅把罚款加回，支出占经营现金流的比率会从 103.8% 降至约 99.7%。这是一项敏感性测算，说明单期跨过 100% 还不足以断言扩建难以继续。<sup><a href="#ca5" title="Alphabet｜2026 年三季报">[A5]</a></sup><sup><a href="#ca17" title="Alphabet｜2026 Q3 电话会">[A17]</a></sup></p>
+<h3>未来两年，观察哪些信号？</h3>
+<p>亚马逊和 Alphabet 均表示预计 2027 年资本开支仍会显著增加。Oracle 则预计本轮资本开支高峰落在 2027 和 2028 财年，部分早期资金由客户或供应商承担。以上是管理层的前瞻表述，尚未计入历史实绩。<sup><a href="#ca3" title="亚马逊｜2026 年三季报">[A3]</a></sup><sup><a href="#ca17" title="Alphabet｜2026 Q3 电话会">[A17]</a></sup><sup><a href="#ca20" title="Oracle｜FY27 Q2 投资计划">[A20]</a></sup></p>
+<div class="table-wrap"><table><tr><th>可能路径</th><th>接下来几个季度需要看到的证据</th><th>对硬件订单的含义</th></tr>
+<tr><td>持续扩张</td><td>外部客户持续使用，新增容量很快租出，经营现金流增速回升。</td><td>新增订单有支撑，仍须核对实际交付时间。</td></tr>
+<tr><td>高位放缓</td><td>使用量继续上升，但单位算力效率提高，支出长期快于现金流。</td><td>先消化已有设备，新增采购更集中在瓶颈部件。</td></tr>
+<tr><td>项目推迟</td><td>已签约容量转收入放慢，预付款或库存增加，通电、交付出现延期。</td><td>区分客户取消与延后验收，后者先影响交付和回款。</td></tr></table></div>
+<p class="note"><b>本章采用“高位放缓”作为研究起点。</b> 外部云收入和厂商计划支持继续扩建，现金支出与经营现金流的增速差则限制了外推空间。若未来连续两个季度看到新容量快速转为付费使用、经营现金流追上采购增速，我会提高对持续扩张的判断。反之，若利用率与回款同时走弱，就要重新评估订单。</p>
+<h3>1.6　训练需要把算力连起来，推理还要算每次服务的成本</h3>
+<div class="table-wrap"><table><thead><tr><th>任务</th><th>买方关心什么</th><th>如何影响采购</th></tr></thead><tbody>
+<tr><td>大模型训练</td><td>多少天能完成一次训练？增加 GPU 后能快多少？</td><td>如果计算节点经常等待彼此传输数据，增加高速互联可能比单独添卡更有效。</td></tr>
+<tr><td>在线推理</td><td>高峰时用户等多久？每次请求成本多少？</td><td>长上下文和高并发增加缓存压力。软件优化若提高单机吞吐，采购可能延后。<sup><a href="#r27" title="NVIDIA｜长上下文推理与注意力优化">[1]</a></sup></td></tr></tbody></table></div>
+<p>微软在 2026 财年第四季度披露，按管理层口径资本开支为 410 亿美元（同期现金流量表购建支出为 358 亿美元），其中约三分之二投入使用年限较短的资产，主要是 CPU 和 GPU。管理层还提到，现有设备的效率提升和新增容量提前交付都帮助了收入增长。该数字涵盖微软的 AI 与非 AI 业务。<sup><a href="#r30" title="Microsoft｜2026 财年第四季度业绩说明会">[2]</a></sup></p>
+
+<details><summary>核算说明及底表 · 百万美元</summary><p>下表均按自然年列示。微软财年截至 6 月，自然年金额等于当年 6 月止财年，减上年 7—12 月，再加当年 7—12 月。前三季度改为加当年 7—9 月。例如 2026 年前三季度支出为 115,948 − 49,270 + 39,367 = 106,045。其余三家直接使用年报和三季报。各项现金流出取正值。</p>
+<div class="table-wrap"><table class="nums"><tr><th>购建支出</th><th>2023</th><th>2024</th><th>2025</th></tr><tr><td>亚马逊</td><td>52729</td><td>82999</td><td>131819</td></tr><tr><td>Alphabet</td><td>32251</td><td>52535</td><td>91447</td></tr><tr><td>微软</td><td>35202</td><td>55552</td><td>83094</td></tr><tr><td>Meta</td><td>27045</td><td>37256</td><td>69691</td></tr><tr><td>合计</td><td>147227</td><td>228342</td><td>376051</td></tr></table></div>
+<div class="table-wrap"><table class="nums"><tr><th>2025 前三季</th><th>购建支出</th><th>经营现金流</th></tr><tr><td>亚马逊</td><td>92297</td><td>85055</td></tr><tr><td>Alphabet</td><td>63596</td><td>112311</td></tr><tr><td>微软</td><td>53218</td><td>124748</td></tr><tr><td>Meta</td><td>48308</td><td>79586</td></tr><tr><td>合计</td><td>257419</td><td>401700</td></tr></table></div><div class="table-wrap"><table class="nums"><tr><th>2026 前三季</th><th>购建支出</th><th>经营现金流</th></tr><tr><td>亚马逊</td><td>175670</td><td>113841</td></tr><tr><td>Alphabet</td><td>131953</td><td>127149</td></tr><tr><td>微软</td><td>106045</td><td>160120</td></tr><tr><td>Meta</td><td>83055</td><td>96873</td></tr><tr><td>合计</td><td>496723</td><td>497983</td></tr></table></div></details>
+<p class="note">接下来，把买方的建设预算拆成计算设备、网络、供电和散热，确认每笔支出流向谁。</p></section>
+<section id="b"><h2><i>02</i>钱花到哪里去了？</h2>
+<p>把全球 AI 基础设施建设投资折算成 100 美元，麦肯锡的情景估计约有 60 美元流向芯片和计算硬件，另有 40 美元用于供电、冷却和场地建设。这里的 100 美元覆盖整个建设过程，包含电力等配套投资，范围比单家云厂商的设备预算更广。</p>
+<figure><b>图 1　每 100 美元 AI 基础设施投资的去向</b>
+<div class="stack"><span style="width:60%;background:#e8943a">$60</span><span style="width:25%;background:#6794bc">$25</span><span style="width:15%;background:#995a1c">$15</span></div>
+<div class="key"><span><b style="color:#e8943a">60%</b>芯片与计算硬件</span><span><b style="color:#6794bc">25%</b>发输电、电气设备与冷却</span><span><b style="color:#995a1c">15%</b>土地、材料与建设</span></div>
+<figcaption>麦肯锡 2025 年研究估计，到 2030 年全球 AI 基础设施累计投资需求约 5.2 万亿美元。图中为模型分配比例，不能套用到某座机房或等同于各环节利润份额。<sup><a href="#r29" title="McKinsey｜The cost of compute，全球 AI 基础设施投资情景，2025">[3]</a></sup></figcaption></figure>
+<h3>深入一层：买一柜设备要配多少硬件？</h3>
+<p>以 NVIDIA DGX GB200 NVL72 为例。机柜里有 18 个计算托盘，每个托盘相当于一台装有 4 颗 GPU 和 2 颗 CPU 的计算节点。此外还有 9 个柜内交换托盘，负责连接 GPU。<sup><a href="#r9" title="NVIDIA｜DGX GB 机柜硬件手册">[4]</a></sup></p>
+<figure><b>图 2　从一个计算柜数到通往外部网络的端口</b>
+<div class="flow"><div><b>1 柜</b>GB200 NVL72</div><i>→</i><div><b>18 个</b>计算托盘</div><i>→</i><div><b>每托盘 4 个</b>400G 计算网口</div><i>→</i><div><b>72 个</b>400G 计算网口</div></div>
+<figcaption>只统计计算托盘通向集群网络的网口。柜内 NVLink 用无源铜缆连接，存储、管理及交换机之间的链路另计。<sup><a href="#r9" title="NVIDIA｜DGX GB 机柜硬件手册">[4]</a></sup><sup><a href="#r10" title="NVIDIA｜DGX GB200 SuperPOD 网络架构，图 9 与表 3">[5]</a></sup></figcaption></figure>
+<h3>72 个网口，需要多少只光模块？</h3>
+<p>光模块负责把电信号和光信号互相转换。假设 72 个网口全部启用，先看两条连接。服务器一端每个网口插一只模块，交换机一端可以用一只双端口模块同时接入两条 400G 链路。这样，两条连接合计用三只模块。<sup><a href="#r35" title="NVIDIA｜400G 网络线缆与单双端口模块手册">[6]</a></sup></p>
+<div class="table-wrap"><table class="nums"><tr><th>假设连接方案</th><th>服务器端</th><th>交换机端</th><th>共需模块</th></tr><tr><td>全部用光纤，两端单口</td><td>72 只</td><td>72 只</td><td>144 只</td></tr><tr><td>全部用光纤，交换机端双口</td><td>72 只</td><td>36 只</td><td>108 只</td></tr><tr><td>36 条用铜缆，其余光纤接双口</td><td>36 只</td><td>18 只</td><td>54 只</td></tr></table></div>
+<small>假设每种布线都满足距离和接口要求。数量只含服务器到第一层交换机的独立光模块，不代表 NVIDIA 实际采购。双口与单口模块售价不同，不能按只数同比例推算收入。</small>
+<p class="note">在这三种方案中，GPU 数量和服务器外联带宽都没变，模块需求却从 54 只到 144 只不等。对光模块供应商，最值得向客户核实的是布线距离、光纤比例和交换机端的接口形式。</p></section>
+<section id="c"><h2><i>03</i>谁在供应这些产品？</h2>
+<p>一座数据中心需要三条供应链同时交付。计算芯片决定能做多少运算，网络决定多台机器能否协同，电力和散热决定它们能否持续运行。任何一条延期，都可能让已经到货的设备暂时无法产生服务收入。</p>
+<figure><b>图 3　从制造投入到算力交付</b>
+<div class="chain"><div><b>计算与内存</b>设计工具、硅片、制造设备<br>↓<br>逻辑晶圆、HBM 高带宽内存<br>↓<br>先进封装、计算板与托盘</div><div><b>数据互联</b>交换芯片、激光器、连接器<br>↓<br>网卡、光模块与高速铜缆<br>↓<br>柜内互联与跨柜交换网络</div><div><b>供电与散热</b>电网接入、变配电与备电<br>↓<br>电源架、母排与冷板<br>↓<br>机房供电和冷却循环系统</div></div>
+<div class="arrow">↓　设备到货与设施就绪　↓</div><div class="layer">机柜集成、网络调试、集群验收</div><div class="arrow">↓　上线提供算力　↓</div><div class="layer end">云平台、专业算力运营商、企业自建数据中心</div>
+<figcaption>三列表示并行的建设任务。供电和冷却包含两套工程系统。图中展示交付依赖，实际采购可能由不同主体完成。<sup><a href="#r6" title="台积电｜2025 年报，3DFabric 与 CoWoS">[7]</a></sup><sup><a href="#r9" title="NVIDIA｜DGX GB 机柜硬件手册">[4]</a></sup><sup><a href="#r10" title="NVIDIA｜DGX GB200 SuperPOD 网络架构，图 9 与表 3">[5]</a></sup><sup><a href="#r18" title="Vertiv｜液冷 CDU 原理">[8]</a></sup><sup><a href="#r20" title="NVIDIA｜DSX 系统制造和基础设施伙伴">[9]</a></sup></figcaption></figure>
+<div class="table-wrap"><table><thead><tr><th>关键环节</th><th>全球代表企业</th><th>更换供应商的代价</th></tr></thead><tbody>
+<tr><td>芯片设计与平台</td><td>NVIDIA、AMD，云厂商自研的 Google TPU、AWS Trainium，以及华为昇腾</td><td>客户要迁移软件、重新测试模型效果和单位成本。自研芯片还要有足够大的稳定负载来分摊研发费用。<sup><a href="#r12" title="AMD｜MI355X 平台规格">[10]</a></sup><sup><a href="#r13" title="AWS｜EC2 Trn2 实例及 UltraServer">[11]</a></sup><sup><a href="#r14" title="Google｜Ironwood TPU 与 ICI 互联">[12]</a></sup><sup><a href="#r15" title="华为｜Atlas 900 与 CloudMatrix384 的系统边界">[13]</a></sup></td></tr>
+<tr><td>制造设备与材料</td><td>荷兰 ASML、日本东京电子、美国应用材料，日本味之素提供封装绝缘材料</td><td>新设备和材料需在制造流程中验证，良率损失可能超过采购节省。<sup><a href="#r5" title="ASML｜芯片制造步骤">[14]</a></sup><sup><a href="#r23" title="味之素｜ABF 在封装基板中的位置">[15]</a></sup></td></tr>
+<tr><td>代工与先进封装</td><td>台积电、三星等</td><td>设计要适配制造工艺，还要确保计算芯片能与多个内存堆栈共同封装。<sup><a href="#r6" title="台积电｜2025 年报，3DFabric 与 CoWoS">[7]</a></sup></td></tr>
+<tr><td>高带宽内存</td><td>韩国 SK 海力士、三星，美国美光</td><td>送样、客户验证、稳定量产是不同阶段。替代产品需同时满足带宽、容量和功耗要求。<sup><a href="#r7" title="Micron｜HBM 产品技术规格">[16]</a></sup><sup><a href="#r8" title="SK hynix｜12 层 HBM4 送样说明">[17]</a></sup></td></tr>
+<tr><td>高速网络</td><td>Broadcom 交换芯片、Arista 交换机、中际旭创等光模块厂商</td><td>相同标称速率还要验证传输距离、接口、散热与误码表现。<sup><a href="#r16" title="Broadcom｜Tomahawk 6 交换芯片">[18]</a></sup><sup><a href="#r17" title="Arista｜800G 光模块、线缆和端口分拆">[19]</a></sup><sup><a href="#r24" title="InnoLight｜AI 与数据中心光网络">[20]</a></sup></td></tr>
+<tr><td>整柜交付</td><td>鸿海、广达、纬颖等制造商，Dell、HPE、联想等系统商</td><td>采购方需要验证批量交付、散热、布线和维修能力。关键元件由谁采购也会改变收入规模。<sup><a href="#r20" title="NVIDIA｜DSX 系统制造和基础设施伙伴">[9]</a></sup></td></tr>
+<tr><td>电源与冷却</td><td>台达、Vertiv 等</td><td>更换方案需要重新匹配供电冗余、流量、温差及机房运维条件。<sup><a href="#r18" title="Vertiv｜液冷 CDU 原理">[8]</a></sup><sup><a href="#r26" title="台达｜数据中心供配电与冷却设计">[21]</a></sup></td></tr></tbody></table></div>
+<h3>市场集中度能说明什么？</h3>
+<p>按 TrendForce 的 2026 年第三季度全球晶圆代工收入口径，台积电占 <em>74.0%</em>，三星占 5.4%，中芯国际占 5.1%，前三家合计 84.5%。这组数据包含手机和其他芯片，无法据此推算 AI 加速器专属份额。<sup><a href="#r31" title="TrendForce｜全球晶圆代工市场，2026 Q3">[22]</a></sup></p>
+<p>高集中度使客户短期换厂的选择更少，但定价权还要看产能是否紧缺、工艺能否替代。SEMI 统计显示，2025 年中国大陆、中国台湾和韩国合计占全球半导体制造设备销售额约 79%。这反映产能建设地点，不能用来推算最终客户分布。<sup><a href="#r3" title="SEMI｜2025 年全球半导体制造设备销售统计，2026-04-07">[23]</a></sup></p>
+</section>
+<section id="d"><h2><i>04</i>谁真正赚到了钱？</h2>
+<p>看供应商每卖出 100 美元产品，扣掉销售成本后还能留下多少毛利。下面三家公司分别侧重加速计算平台、芯片制造和系统集成，采用各自披露的完整财年数据。</p>
+<figure><b>图 4　每 100 美元营业收入留下的毛利</b><small>公司整体口径　·　条形全长代表 100 美元收入</small>
+<div class="row">NVIDIA<div class="bar"><div style="width:71.1%"></div></div><b>$71.10</b></div>
+<div class="row">台积电<div class="bar"><div class="navy" style="width:59.9%"></div></div><b>$59.90</b></div>
+<div class="row">Supermicro<div class="bar"><div class="gold" style="width:11.06%"></div></div><b>$11.06</b></div>
+<figcaption>财年分别截至 2026 年 1 月、2025 年 12 月和 2025 年 6 月。Supermicro 按报表毛利除以销售额计算。三家公司各有自己的收入分母，数值不可相加，也不能用作一台服务器的利润分成。<sup><a href="#r32" title="NVIDIA｜2026 财年全年业绩，GAAP">[24]</a></sup><sup><a href="#r33" title="台积电｜2025 全年及第四季度管理报告">[25]</a></sup><sup><a href="#r34" title="Supermicro｜2025 财年业绩及合并报表">[26]</a></sup></figcaption></figure>
+<p>平台厂商可以把芯片、互联和软件适配打包交付。代工厂依靠制程及良率，但需要持续建设产线。整机厂若代客户采购昂贵的 GPU，销售收入中会包含大量转售的部件成本。<strong>要衡量哪种生意更好，还要扣除研发和运营费用，并检查产线、存货与应收款占用的资金。</strong></p>
+<h3>一个反例：收入增长近一半，净利润却下降</h3>
+<div class="table-wrap"><table class="nums"><tr><th>Supermicro，亿美元</th><th>2024 财年</th><th>2025 财年</th><th>变化</th></tr>
+<tr><td>销售收入</td><td>149.89</td><td>219.72</td><td>+46.6%</td></tr><tr><td>毛利</td><td>20.61</td><td>24.30</td><td>+17.9%</td></tr>
+<tr><td>毛利率</td><td>13.75%</td><td>11.06%</td><td>−2.69 个百分点</td></tr>
+<tr><td>净利润</td><td>11.53</td><td>10.49</td><td>−9.0%</td></tr>
+<tr><td>经营现金流</td><td>−24.86</td><td>16.60</td><td>转正</td></tr></table></div>
+<small>来源为 Supermicro 2025 财年合并报表，变化率由未取整数据计算。<sup><a href="#r34" title="Supermicro｜2025 财年业绩及合并报表">[26]</a></sup></small>
+<p>新增约 69.83 亿美元销售收入，只增加约 3.69 亿美元毛利，折合每新增 100 美元销售收入多留下约 5.28 美元毛利。这个比值包含原有业务的利润率变化，不能直接当作新订单的毛利率。</p>
+<p>另一方面，现金流量表里存货增加所占用的现金从约 29.00 亿美元降至 3.56 亿美元，帮助经营现金流转正。由此可见，利润下降和现金流改善可以同时发生。下一步要验证这种改善能否持续，还要看应收款、应付款及客户预付款。</p></section>
+<section id="e"><h2><i>05</i>未来谁更值得跟踪？</h2>
+<p>要把研究范围从全球收窄到一两家公司，我建议先研究<strong>高速光模块</strong>。这里有一个可以直接用公开经营数据验证的问题：产品从 800G 向 1.6T 升级时，供应商能否同时扩大毛利和经营现金流？</p>
+<figure><b>图 5　升级到 1.6T 后，需要多少条链路？</b><small>假设以 128 条 800G 链路为起点，不计备用，每条均按额定速率使用</small>
+<div class="row">原有 800G<div class="bar"><div class="navy" style="width:66.667%"></div></div><b>128 条</b></div>
+<div class="row">总带宽不变<div class="bar"><div style="width:33.333%"></div></div><b>64 条</b></div>
+<div class="row">总带宽翻倍<div class="bar"><div style="width:66.667%"></div></div><b>128 条</b></div>
+<div class="row">总带宽三倍<div class="bar"><div style="width:100%"></div></div><b>192 条</b></div>
+<figcaption>后三行情景均使用 1.6T。链路数等于目标总带宽除以单链路速率。图中比较链路数量，实际光模块数量还要按第二节的方法核对两端接口。</figcaption></figure>
+<p>如果总带宽不变、每条链路的模块数不变，提速后模块销量会减半。此时新产品单价要达到旧产品的两倍，收入才能持平。若客户同时将部分短距连接改成铜缆，供应商还要靠获得更高份额或更高单只毛利来弥补。</p>
+<div class="table-wrap"><table><thead><tr><th>研究方向</th><th>支持判断的证据</th><th>什么情况会改变判断</th></tr></thead><tbody>
+<tr><td>光模块<br>优先验证</td><td>销量与单位毛利同步改善，存货和回款正常</td><td>高速模块放量，旧产品降价和新品成本却抵消大部分增量</td></tr>
+<tr><td>服务器集成</td><td>整柜交付增加，毛利额和现金回收同步提高</td><td>增长主要来自高价部件代采，备货与账期持续拉长</td></tr>
+<tr><td>液冷与供电</td><td>已投运机柜功率提高，设备验收和维保订单增长</td><td>园区规划扩大，通电与设备验收却持续延迟</td></tr></tbody></table></div>
+<p class="note"><b>下一篇的选样建议</b>　可把中际旭创、新易盛放进候选名单。先核对两家披露的产品范围，再各自拆解销量、综合均价、单位毛利和经营现金流。如果没有分速率的售价与销量，就把产品升级保留为待验证解释。当前结论只决定研究顺序。</p>
+</section><footer><h2>资料与口径</h2><p>统计及估计取自下列公开资料。预测沿用发布时情景。企业名称仅说明产业角色，未据此确认特定供货关系。本文不作证券评级。</p><div id="caRefs"><h3>第一章 · 资本开支与经营数据</h3><ol><li id="ca1"><a href="https://www.srgresearch.com/articles/cloud-market-growth-rate-surges-to-well-over-50-per-year-q3-revenues-reach-168-billion">[A1] Synergy｜2026 Q3 全球云基础设施服务市场 ↗</a></li><li id="ca2"><a href="https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm">[A2] 亚马逊｜2025 年报 ↗</a></li><li id="ca3"><a href="https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm">[A3] 亚马逊｜2026 年三季报 ↗</a></li><li id="ca4"><a href="https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm">[A4] Alphabet｜2025 年报 ↗</a></li><li id="ca5"><a href="https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm">[A5] Alphabet｜2026 年三季报 ↗</a></li><li id="ca6"><a href="https://www.microsoft.com/en-us/investor/earnings/fy-2024-q2/cash-flows">[A6] 微软｜FY24 Q2 ↗</a></li><li id="ca7"><a href="https://www.microsoft.com/en-us/investor/earnings/fy-2024-q4/cash-flows">[A7] 微软｜FY24 Q4 ↗</a></li><li id="ca8"><a href="https://www.microsoft.com/en-us/Investor/earnings/FY-2026-Q2/cash-flows">[A8] 微软｜FY26 Q2 ↗</a></li><li id="ca9"><a href="https://www.microsoft.com/en-us/investor/earnings/fy-2026-q4/press-release-webcast">[A9] 微软｜FY26 Q4 ↗</a></li><li id="ca10"><a href="https://www.microsoft.com/en-us/investor/earnings/fy-2027-q1/press-release-webcast">[A10] 微软｜FY27 Q1 ↗</a></li><li id="ca11"><a href="https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm">[A11] Meta｜2025 年报 ↗</a></li><li id="ca12"><a href="https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm">[A12] Meta｜2026 年三季报 ↗</a></li><li id="ca13"><a href="https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/orcl-20260531.htm">[A13] Oracle｜FY26 年报 ↗</a></li><li id="ca14"><a href="https://data.alibabagroup.com/ir_filings/SEC/BABA/000119312526231755/baba-20260331.htm">[A14] 阿里巴巴｜FY26 年报 ↗</a></li><li id="ca15"><a href="https://static.www.tencent.com/uploads/2026/06/08/c2bd3f5227f1a674ed730c468a426fb2.pdf#page=49">[A15] 腾讯｜资本开支付款，第 49 页 ↗</a></li><li id="ca16"><a href="https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/">[A16] 亚马逊｜2026 Q3 业绩 ↗</a></li><li id="ca17"><a href="https://abc.xyz/investor/events/event-details/2026/2026-Q3-Earnings-Call-2026-Ujou16CTw9/default.aspx">[A17] Alphabet｜2026 Q3 电话会 ↗</a></li><li id="ca18"><a href="https://data.alibabagroup.com/ecms-files/1567773279/72cd036e-23ef-47fe-a49a-12053cfb7ec1/September%20Quarter%202026%20Results.pdf#page=11">[A18] 阿里巴巴｜2026 年 9 月季度业绩 ↗</a></li><li id="ca19"><a href="https://www.tencent.com/wp-content/uploads/2026/11/Tencent-Announces-2026-Third-Quarter-Results.pdf#page=1">[A19] 腾讯｜2026 Q3 业绩 ↗</a></li><li id="ca20"><a href="https://www.oracle.com/news/announcement/blog/executing-on-oracles-ai-investment-roadmap-2026-12-24/">[A20] Oracle｜FY27 Q2 投资计划 ↗</a></li><li id="ca21"><a href="https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-Third-Quarter-2026-Results/">[A21] Meta｜2026 Q3 业绩 ↗</a></li></ol></div><h3>产业链与技术资料</h3><ol><li id="r27"><a href="https://developer.nvidia.com/blog/co-designing-ai-model-attention-for-fast-interactive-long-context-inference">NVIDIA｜长上下文推理与注意力优化 ↗</a></li><li id="r30"><a href="https://www.microsoft.com/en-us/investor/events/FY-2026/earnings-fy-2026-q4">Microsoft｜2026 财年第四季度业绩说明会 ↗</a></li><li id="r29"><a href="https://www.mckinsey.com/~/media/mckinsey/industries/technology%20media%20and%20telecommunications/telecommunications/our%20insights/the%20cost%20of%20compute%20a%207%20trillion%20dollar%20race%20to%20scale%20data%20centers/the-cost-of-compute-a-7-trillion-dollar-race-to-scale-data-centers.pdf#page=7">McKinsey｜The cost of compute，全球 AI 基础设施投资情景，2025 ↗</a></li><li id="r9"><a href="https://docs.nvidia.com/dgx/dgxgb200-user-guide/hardware.html">NVIDIA｜DGX GB 机柜硬件手册 ↗</a></li><li id="r10"><a href="https://docs.nvidia.com/dgx-superpod/reference-architecture-scalable-infrastructure-gb200/latest/network-fabrics.html">NVIDIA｜DGX GB200 SuperPOD 网络架构，图 9 与表 3 ↗</a></li><li id="r35"><a href="https://docs.nvidia.com/networking/display/400g-100g-pam4-osfp-qsfp112-based-cables-and-transceivers-user-guide.pdf#page=4">NVIDIA｜400G 网络线缆与单双端口模块手册 ↗</a></li><li id="r6"><a href="https://investor.tsmc.com/sites/ir/annual-report/2025/2025%20TSMC%20Annual%20Report.E.pdf#page=53">台积电｜2025 年报，3DFabric 与 CoWoS ↗</a></li><li id="r18"><a href="https://www.vertiv.com/en-us/insights/articles/educational-articles/understanding-coolant-distribution-units-cdus-for-liquid-cooling/">Vertiv｜液冷 CDU 原理 ↗</a></li><li id="r20"><a href="https://nvidianews.nvidia.com/news/dsx-infrastructure-ai-factory">NVIDIA｜DSX 系统制造和基础设施伙伴 ↗</a></li><li id="r12"><a href="https://www.amd.com/en/products/accelerators/instinct/mi350/mi355x/platform.html">AMD｜MI355X 平台规格 ↗</a></li><li id="r13"><a href="https://aws.amazon.com/ec2/instance-types/trn2/">AWS｜EC2 Trn2 实例及 UltraServer ↗</a></li><li id="r14"><a href="https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/ironwood-tpu-age-of-inference/">Google｜Ironwood TPU 与 ICI 互联 ↗</a></li><li id="r15"><a href="https://www.huawei.com/cn/news/2025/9/hc-xu-keynote-speech">华为｜Atlas 900 与 CloudMatrix384 的系统边界 ↗</a></li><li id="r5"><a href="https://www.asml.com/en/technology/all-about-microchips/how-microchips-are-made">ASML｜芯片制造步骤 ↗</a></li><li id="r23"><a href="https://www.ajinomoto.com/en/ir/library/first_presentation/main/0/teaserItems1/00/file/First%20PresentationE_201905.pdf#page=18">味之素｜ABF 在封装基板中的位置 ↗</a></li><li id="r7"><a href="https://www.micron.com/products/memory/hbm">Micron｜HBM 产品技术规格 ↗</a></li><li id="r8"><a href="https://news.skhynix.com/en/sk-hynix-ships-world-first-12-layer-hbm4-samples-to-customers/">SK hynix｜12 层 HBM4 送样说明 ↗</a></li><li id="r16"><a href="https://www.broadcom.com/company/news/product-releases/63146">Broadcom｜Tomahawk 6 交换芯片 ↗</a></li><li id="r17"><a href="https://www.arista.com/assets/data/pdf/Datasheets/Arista-800G_Optics_FAQ.pdf#page=6">Arista｜800G 光模块、线缆和端口分拆 ↗</a></li><li id="r24"><a href="https://innolight.com/en/goods/solution.html">InnoLight｜AI 与数据中心光网络 ↗</a></li><li id="r26"><a href="https://www.deltaww.com/us/press/62377">台达｜数据中心供配电与冷却设计 ↗</a></li><li id="r31"><a href="https://www.trendforce.com/presscenter/news/20261210-13349.html">TrendForce｜全球晶圆代工市场，2026 Q3 ↗</a></li><li id="r3"><a href="https://www.semi.org/en/SEMI-Reports-Global-Semiconductor-Equipment-Billings-Reached-135-Billion-in-2025">SEMI｜2025 年全球半导体制造设备销售统计，2026-04-07 ↗</a></li><li id="r32"><a href="https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Fourth-Quarter-and-Fiscal-2026/">NVIDIA｜2026 财年全年业绩，GAAP ↗</a></li><li id="r33"><a href="https://investor.tsmc.com/english/encrypt/files/encrypt_file/reports/2026-01/00fe50f72b38d74e6b9b066398f020f337cd4e9d/4Q25%20Management%20Report.pdf#page=1">台积电｜2025 全年及第四季度管理报告 ↗</a></li><li id="r34"><a href="https://ir.supermicro.com/news/news-details/2025/Supermicro-Announces-Fourth-Quarter-and-Full-Fiscal-Year-2025-Financial-Results/">Supermicro｜2025 财年业绩及合并报表 ↗</a></li></ol><a href="#top">回到页首 ↑</a></footer></main>
+<script>
+const links=[...document.querySelectorAll('nav a')];
+function progress(){
+document.querySelector('#read').style.width=100*scrollY/(document.documentElement.scrollHeight-innerHeight)+'%';
+const current=links.filter(a=>document.getElementById(a.hash.slice(1))?.getBoundingClientRect().top<innerHeight*.4).pop();
+links.forEach(a=>a.classList.toggle('current',a===current))}
+addEventListener('scroll',progress);progress();
+const alt=document.querySelector('#alt');if(alt){const href=alt.href;function sync(){alt.href=href+location.hash}sync();addEventListener('hashchange',sync)}
+</script></body></html>
